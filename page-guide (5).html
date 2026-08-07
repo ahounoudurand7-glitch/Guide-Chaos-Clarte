@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du Chaos à la Clarté — Guide Financier Complet</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF;--surface:#F9F8F7;--surface2:#F0EFED;--border:#E6E5E3;
+  --text:#2C2C2B;--text2:#7D7A75;
+  --blue:#2783DE;--blue-s:#E5F2FC;
+  --green:#46A171;--green-s:#E8F1EC;
+  --orange:#D5803B;--orange-s:#FBEBDE;
+  --red:#E56458;--red-s:#FCE9E7;
+  --purple:#7C5CBF;--purple-s:#EDE8F8;
+  --teal:#2BA8A0;--teal-s:#E3F5F4;
+  --r:8px;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#191919;--surface:#202020;--surface2:#383836;--border:rgba(255,255,255,.2);
+  --text:#FFFFFF;--text2:rgba(255,255,255,.65);
+  --blue:#5E9FE8;--blue-s:rgba(94,159,232,.12);
+  --green:#72BC8F;--green-s:rgba(114,188,143,.12);
+  --orange:#DE9255;--orange-s:rgba(222,146,85,.12);
+  --red:#E97366;--red-s:rgba(233,115,102,.12);
+  --purple:#A07FE0;--purple-s:rgba(160,127,224,.12);
+  --teal:#4DC9C1;--teal-s:rgba(77,201,193,.12);}
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;min-height:100vh;}
+
+/* SIDEBAR NAV */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:240px;
+  background:var(--surface);border-right:1px solid var(--border);
+  overflow-y:auto;z-index:200;padding:24px 0;
+  transition:transform .3s;
+}
+.sidebar-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.sidebar-logo h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);}
+.sidebar-logo p{font-size:11px;color:var(--text2);margin-top:2px;}
+.sidebar-section{padding:8px 20px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);}
+.sidebar-link{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 20px;font-size:13px;color:var(--text);
+  text-decoration:none;border-left:3px solid transparent;
+  transition:all .15s;cursor:pointer;
+}
+.sidebar-link:hover{background:var(--blue-s);color:var(--blue);border-left-color:var(--blue);}
+.sidebar-link.active{background:var(--blue-s);color:var(--blue);border-left-color:var(--blue);font-weight:600;}
+.sidebar-link .sl-icon{font-size:14px;width:20px;text-align:center;}
+.sidebar-link .sl-badge{
+  margin-left:auto;background:var(--green);color:#fff;
+  border-radius:10px;font-size:10px;padding:1px 6px;font-weight:700;
+}
+.sidebar-progress-mini{margin:4px 20px 0;height:3px;background:var(--surface2);border-radius:2px;overflow:hidden;}
+.sidebar-progress-mini-bar{height:100%;background:var(--green);border-radius:2px;transition:width .4s;}
+
+/* MAIN */
+.main{margin-left:240px;min-height:100vh;}
+@media(max-width:768px){.sidebar{transform:translateX(-100%);}.sidebar.open{transform:translateX(0);}.main{margin-left:0;}}
+
+/* TOP BAR */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:10px 32px;display:flex;align-items:center;gap:16px;
+}
+.menu-btn{
+  display:none;background:none;border:1px solid var(--border);
+  border-radius:var(--r);padding:6px 10px;cursor:pointer;font-size:16px;
+  color:var(--text);
+}
+@media(max-width:768px){.menu-btn{display:block;}}
+.topbar-progress-bar{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.topbar-progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .5s ease;width:0%;}
+.topbar-pct{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.topbar-save-indicator{font-size:11px;color:var(--green);display:none;}
+.topbar-save-indicator.show{display:block;}
+
+/* CONTENT */
+.content{max-width:780px;margin:0 auto;padding:48px 32px 80px;}
+@media(max-width:600px){.content{padding:32px 16px 80px;}}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);
+  color:#fff;padding:80px 48px 64px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 30%,rgba(39,131,222,.4) 0%,transparent 60%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:6px 16px;font-size:12px;
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:28px;position:relative;
+}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;margin-bottom:16px;position:relative;}
+.hero h1 .accent{color:#5E9FE8;}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:560px;margin:0 auto 40px;position:relative;}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;position:relative;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-size:1.8rem;font-weight:900;color:#5E9FE8;}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em;}
+
+/* SECTION */
+.section{padding:56px 0;border-bottom:1px solid var(--border);}
+.section:last-child{border-bottom:none;}
+.part-header{
+  background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  border-radius:12px;padding:28px 32px;margin-bottom:40px;
+  border-left:4px solid var(--blue);
+}
+.part-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:8px;}
+.part-title{font-size:1.5rem;font-weight:800;margin-bottom:4px;}
+.part-desc{font-size:14px;color:var(--text2);}
+.chapter-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;
+  letter-spacing:.04em;margin-bottom:14px;
+}
+.chapter-title{font-size:1.6rem;font-weight:800;line-height:1.2;margin-bottom:6px;}
+.chapter-sub{color:var(--text2);font-size:.95rem;margin-bottom:28px;}
+
+/* TOOL CARDS */
+.tool-card{
+  background:var(--surface);border-radius:12px;padding:28px;
+  margin:24px 0;border:1px solid var(--border);
+  box-shadow:var(--sh);
+}
+.tool-card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.tool-icon-wrap{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  flex-shrink:0;
+}
+.tool-card-header h4{font-size:1rem;font-weight:700;}
+.tool-badge-label{
+  margin-left:auto;background:var(--blue);color:#fff;
+  border-radius:4px;font-size:11px;padding:2px 8px;font-weight:700;
+}
+
+/* INPUTS */
+.form-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.form-label{font-size:13px;font-weight:600;min-width:200px;color:var(--text);}
+.form-input{
+  flex:1;min-width:120px;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:9px 13px;font-size:14px;background:var(--bg);color:var(--text);
+  outline:none;transition:border .15s;
+  font-family:inherit;
+}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-s);}
+.form-range{flex:1;accent-color:var(--blue);cursor:pointer;min-width:120px;}
+.form-val{width:90px;text-align:right;font-weight:700;color:var(--blue);font-size:14px;white-space:nowrap;}
+
+/* RESULT BOX */
+.result-box{
+  background:var(--blue);color:#fff;border-radius:var(--r);
+  padding:20px 24px;display:flex;justify-content:space-between;align-items:center;
+  margin-top:16px;flex-wrap:wrap;gap:12px;
+}
+.result-box-label{font-size:13px;opacity:.85;}
+.result-box-value{font-size:1.8rem;font-weight:900;}
+.result-box.green{background:var(--green);}
+.result-box.orange{background:var(--orange);}
+.result-box.purple{background:var(--purple);}
+
+/* PROGRESS BAR VISUAL */
+.progress-visual{margin:20px 0;}
+.progress-visual-label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;}
+.progress-bar-track{height:14px;background:var(--surface2);border-radius:7px;overflow:hidden;}
+.progress-bar-fill{height:100%;border-radius:7px;transition:width .6s ease;background:linear-gradient(90deg,var(--blue),var(--green));}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;margin:20px 0;}
+.timeline-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.timeline-item:last-child{border-bottom:none;}
+.timeline-dot{
+  width:32px;height:32px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:12px;
+  font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.timeline-content h4{font-weight:700;font-size:.9rem;margin-bottom:4px;}
+.timeline-content p{font-size:13px;color:var(--text2);}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0;}
+.info-card{
+  background:var(--surface);border-radius:10px;padding:20px;
+  border:1px solid var(--border);transition:transform .2s;
+}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--sh);}
+.info-card-icon{font-size:1.8rem;margin-bottom:8px;}
+.info-card h4{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.5;}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{padding:10px 12px;background:var(--surface2);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);border-bottom:2px solid var(--border);text-align:left;}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--surface);}
+.editable-cell{background:transparent;border:none;font-size:13px;width:100%;color:var(--text);font-family:inherit;outline:none;padding:0;}
+.editable-cell:focus{border-bottom:1px dashed var(--blue);}
+.total-row td{font-weight:700;background:var(--surface2);font-size:13px;}
+
+/* DEBT COLORS */
+.debt-high{color:var(--red);font-weight:700;}
+.debt-med{color:var(--orange);font-weight:700;}
+.debt-low{color:var(--green);font-weight:700;}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:6px;}
+.check-item{
+  display:flex;align-items:center;gap:12px;padding:11px 16px;
+  background:var(--surface);border-radius:var(--r);cursor:pointer;
+  border:1.5px solid transparent;transition:all .15s;user-select:none;
+}
+.check-item:hover{border-color:var(--border);}
+.check-item.done{background:var(--green-s);border-color:var(--green);}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s;}
+.check-item.done .check-box{background:var(--green);border-color:var(--green);color:#fff;}
+.check-text{font-size:13px;}
+.check-item.done .check-text{text-decoration:line-through;color:var(--text2);}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surface);border-radius:12px;padding:28px;margin:24px 0;border:1px solid var(--border);}
+.quiz-header{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.quiz-title{font-size:1rem;font-weight:700;}
+.quiz-meta{font-size:12px;color:var(--text2);margin-bottom:18px;}
+.quiz-question{font-size:.95rem;font-weight:600;margin-bottom:14px;line-height:1.5;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{
+  display:flex;align-items:center;gap:12px;padding:11px 16px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  cursor:pointer;transition:all .15s;font-size:13px;background:var(--bg);
+  user-select:none;
+}
+.quiz-opt:hover:not(.disabled){border-color:var(--blue);background:var(--blue-s);}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-s);}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-s);}
+.quiz-opt.disabled{pointer-events:none;}
+.q-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;}
+.quiz-opt.correct .q-dot{border-color:var(--green);background:var(--green);color:#fff;}
+.quiz-opt.wrong .q-dot{border-color:var(--red);background:var(--red);color:#fff;}
+.quiz-feedback{margin-top:12px;padding:11px 15px;border-radius:var(--r);font-size:13px;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.good{background:var(--green-s);color:var(--green);border:1px solid var(--green);}
+.quiz-feedback.bad{background:var(--red-s);color:var(--red);border:1px solid var(--red);}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;}
+.quiz-progress-dots{display:flex;gap:6px;}
+.q-prog-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s;}
+.q-prog-dot.done{background:var(--green);}
+.q-prog-dot.active{background:var(--blue);}
+.quiz-score-view{text-align:center;padding:24px;display:none;}
+.quiz-score-view.show{display:block;}
+.score-ring{width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;font-weight:900;color:#fff;}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+.score-msg{font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+.score-sub{font-size:13px;color:var(--text2);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:var(--r);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:opacity .15s,transform .1s;font-family:inherit;}
+.btn:hover{opacity:.85;transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-secondary{background:var(--surface2);color:var(--text);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-icon{background:none;border:1px solid var(--border);color:var(--text2);padding:6px 10px;}
+
+/* ALERT BOXES */
+.alert{padding:14px 18px;border-radius:var(--r);font-size:13px;line-height:1.5;margin:12px 0;}
+.alert-blue{background:var(--blue-s);border:1px solid var(--blue);color:var(--text);}
+.alert-green{background:var(--green-s);border:1px solid var(--green);color:var(--text);}
+.alert-orange{background:var(--orange-s);border:1px solid var(--orange);color:var(--text);}
+
+/* INVESTOR PROFILE */
+.profile-question{margin-bottom:20px;}
+.profile-question label{display:block;font-size:14px;font-weight:600;margin-bottom:10px;}
+.profile-options{display:flex;flex-direction:column;gap:6px;}
+.profile-opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 14px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  cursor:pointer;transition:all .15s;font-size:13px;
+}
+.profile-opt:hover{border-color:var(--blue);background:var(--blue-s);}
+.profile-opt.selected{border-color:var(--blue);background:var(--blue);color:#fff;}
+.profile-opt-dot{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;flex-shrink:0;margin-top:1px;}
+.profile-opt.selected .profile-opt-dot{background:#fff;}
+
+/* ALLOCATION CHART */
+.alloc-chart{display:flex;height:24px;border-radius:12px;overflow:hidden;margin:16px 0;}
+.alloc-segment{transition:flex .4s ease;}
+.alloc-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
+.alloc-legend-item{display:flex;align-items:center;gap:6px;font-size:12px;}
+.alloc-dot{width:10px;height:10px;border-radius:50%;}
+
+/* DEFI */
+.defi-card{background:linear-gradient(135deg,#0f0c29,#302b63);color:#fff;border-radius:12px;padding:32px;margin:24px 0;text-align:center;}
+.defi-title{font-size:1.1rem;font-weight:800;margin-bottom:8px;}
+.defi-desc{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:20px;}
+.defi-days{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.defi-day{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.defi-day.done{background:var(--blue);border-color:var(--blue);}
+
+/* CITATION */
+.citation{background:var(--surface);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:20px 24px;margin:24px 0;font-style:italic;font-size:1rem;line-height:1.6;}
+
+/* CHAPTER COMPTES GRID */
+.comptes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:24px 0;}
+.compte-card{border-radius:10px;padding:20px;border:1px solid transparent;transition:transform .2s;}
+.compte-card:hover{transform:translateY(-2px);box-shadow:var(--sh);}
+.compte-icon{font-size:1.8rem;margin-bottom:8px;}
+.compte-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:3px;}
+.compte-card h3{font-size:.9rem;font-weight:700;margin-bottom:8px;}
+.compte-card ul{list-style:none;}
+.compte-card ul li{font-size:12px;color:var(--text2);padding:1px 0;}
+.compte-card ul li::before{content:'→ ';opacity:.6;}
+
+/* DEBT TABLE SPECIAL */
+.debt-priority-tag{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;}
+.debt-priority-high{background:var(--red-s);color:var(--red);}
+.debt-priority-med{background:var(--orange-s);color:var(--orange);}
+.debt-priority-low{background:var(--green-s);color:var(--green);}
+.add-row-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--blue);background:none;border:1px dashed var(--blue);border-radius:var(--r);padding:6px 14px;cursor:pointer;margin-top:10px;transition:background .15s;}
+.add-row-btn:hover{background:var(--blue-s);}
+
+/* CONCLUSION */
+.conclusion-hero{background:linear-gradient(135deg,var(--green-s),var(--blue-s));border-radius:16px;padding:48px 40px;text-align:center;margin:32px 0;}
+.conclusion-hero h3{font-size:1.8rem;font-weight:900;margin-bottom:12px;}
+.conclusion-hero p{font-size:1rem;color:var(--text2);max-width:520px;margin:0 auto;}
+
+/* MILESTONE BADGES */
+.milestones{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;}
+.milestone-badge{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:8px 16px;font-size:13px;
+}
+.milestone-badge.earned{border-color:var(--green);background:var(--green-s);color:var(--green);font-weight:700;}
+.milestone-badge .mb-icon{font-size:1.1rem;}
+
+/* ANNEXES */
+.annexe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;}
+.annexe-card{background:var(--surface);border-radius:10px;padding:20px;border:1px solid var(--border);}
+.annexe-card h4{font-size:.9rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.annexe-card ul{list-style:none;}
+.annexe-card ul li{font-size:12px;color:var(--text2);padding:3px 0;border-bottom:1px solid var(--border);}
+.annexe-card ul li:last-child{border-bottom:none;}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;}
+.overlay.show{display:block;}
+
+/* SAVE TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:13px;font-weight:600;z-index:500;transform:translateY(80px);transition:transform .3s;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.toast.show{transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .comptes-grid{grid-template-columns:1fr 1fr;}
+  .cards-grid{grid-template-columns:1fr;}
+  .hero{padding:48px 20px 40px;}
+  .form-row{flex-direction:column;align-items:stretch;}
+  .form-label{min-width:auto;}
+  .form-val{text-align:left;}
+  .result-box{flex-direction:column;text-align:center;}
+}
+
+/* Protection commerciale: masquer partage / inscription / connexion */
+.share,.share-btn,.share-button,#share,#shareBtn,[data-share],
+.signup,.sign-up,.register,.login,.subscribe,.account,.auth,
+#signup,#register,#login,#subscribe,#account,
+button[aria-label*="share" i],button[title*="share" i],a[aria-label*="share" i],a[title*="share" i],
+button[aria-label*="sign" i],button[title*="sign" i],a[aria-label*="sign" i],a[title*="sign" i],
+button[aria-label*="login" i],button[title*="login" i],a[aria-label*="login" i],a[title*="login" i]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.copyright-notice{margin:40px auto 0;padding:18px 22px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:12px;line-height:1.55;max-width:780px}
+.copyright-notice strong{color:var(--text)}
+
+</style>
+
+<!-- Traducteur de page d'accueil + désactivation connexion / inscription / partage -->
+<style>
+.share,.share-btn,.share-button,#share,#shareBtn,[data-share],
+.signup,.sign-up,.register,.login,.subscribe,.account,.auth,.signin,.sign-in,
+#signup,#register,#login,#subscribe,#account,#signin,
+button[aria-label*="share" i],button[title*="share" i],a[aria-label*="share" i],a[title*="share" i],
+button[aria-label*="partag" i],button[title*="partag" i],a[aria-label*="partag" i],a[title*="partag" i],
+button[aria-label*="login" i],button[title*="login" i],a[aria-label*="login" i],a[title*="login" i],
+button[aria-label*="connexion" i],button[title*="connexion" i],a[aria-label*="connexion" i],a[title*="connexion" i],
+button[aria-label*="inscri" i],button[title*="inscri" i],a[aria-label*="inscri" i],a[title*="inscri" i],
+button[aria-label*="sign" i],button[title*="sign" i],a[aria-label*="sign" i],a[title*="sign" i]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}
+body{top:0!important}
+.translate-bar{position:fixed;right:18px;bottom:18px;z-index:9999;background:var(--surface);border:1px solid var(--border);box-shadow:var(--sh);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.translate-bar strong{color:var(--text);font-size:12px}
+#google_translate_element select{border:1px solid var(--border);border-radius:8px;padding:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:12px;max-width:190px}
+@media(max-width:600px){.translate-bar{left:12px;right:12px;bottom:12px;justify-content:space-between}}
+</style>
+<script>
+// Désactivation défensive des fonctions de partage, connexion et inscription dans le guide
+try{ if(navigator.share){ navigator.share = undefined; } }catch(e){}
+try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText = function(){ return Promise.reject(new Error('Partage désactivé')); }; } }catch(e){}
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'fr',
+    includedLanguages:'en,es,pt,de,it,nl,ar,zh-CN,ja,ko,ru,hi,tr,pl,ro',
+    layout:google.translate.TranslateElement.InlineLayout.SIMPLE,
+    autoDisplay:true
+  }, 'google_translate_element');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.share,.share-btn,.share-button,#share,#shareBtn,[data-share],.signup,.sign-up,.register,.login,.subscribe,.account,.auth,.signin,.sign-in,#signup,#register,#login,#subscribe,#account,#signin').forEach(function(el){el.remove();});
+});
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</head>
+<body>
+
+<div class="translate-bar" aria-label="Traduction automatique">
+  <strong>🌍 Langue</strong>
+  <div id="google_translate_element"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="toast" id="toast">✅ Progression sauvegardée</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h3>Du Chaos à la Clarté</h3>
+    <p>Guide Financier Complet</p>
+  </div>
+  <div class="sidebar-section">Introduction</div>
+  <a class="sidebar-link active" onclick="navTo('intro')" data-section="intro"><span class="sl-icon">📖</span>Introduction</a>
+  <div class="sidebar-section">Partie 1 — Bases</div>
+  <a class="sidebar-link" onclick="navTo('ch1')" data-section="ch1"><span class="sl-icon">🏦</span>Ch.1 — Les 4 Comptes</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch1" style="width:0%"></div></div>
+  <a class="sidebar-link" onclick="navTo('ch2')" data-section="ch2"><span class="sl-icon">🔍</span>Ch.2 — Audit</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch2" style="width:0%"></div></div>
+  <div class="sidebar-section">Partie 2 — Sécurité</div>
+  <a class="sidebar-link" onclick="navTo('ch3')" data-section="ch3"><span class="sl-icon">🛡️</span>Ch.3 — Fonds d'Urgence</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch3" style="width:0%"></div></div>
+  <a class="sidebar-link" onclick="navTo('ch4')" data-section="ch4"><span class="sl-icon">⚔️</span>Ch.4 — Dettes</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch4" style="width:0%"></div></div>
+  <div class="sidebar-section">Partie 3 — Capitalisation</div>
+  <a class="sidebar-link" onclick="navTo('ch5')" data-section="ch5"><span class="sl-icon">📈</span>Ch.5 — Intérêts Composés</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch5" style="width:0%"></div></div>
+  <a class="sidebar-link" onclick="navTo('ch6')" data-section="ch6"><span class="sl-icon">🌍</span>Ch.6 — Investir</a>
+  <div class="sidebar-progress-mini"><div class="sidebar-progress-mini-bar" id="sp-ch6" style="width:0%"></div></div>
+  <div class="sidebar-section">Final</div>
+  <a class="sidebar-link" onclick="navTo('conclusion')" data-section="conclusion"><span class="sl-icon">🌟</span>Conclusion</a>
+  <a class="sidebar-link" onclick="navTo('annexes')" data-section="annexes"><span class="sl-icon">📎</span>Annexes</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-progress-bar"><div class="topbar-progress-inner" id="topProgress"></div></div>
+    <span class="topbar-pct" id="topPct">0%</span>
+    <span class="topbar-save-indicator" id="saveIndicator">✅ Sauvegardé</span>
+  </div>
+
+
+  <!-- ====== SOMMAIRE ====== -->
+  <div class="content" id="sommaire-section" style="padding-bottom:0">
+    <div style="padding:48px 0 40px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <span style="font-size:1.5rem">&#128218;</span>
+        <h2 style="font-size:1.5rem;font-weight:900">Sommaire du guide</h2>
+      </div>
+      <p style="color:var(--text2);font-size:.95rem;margin-bottom:32px">Cliquez sur un chapitre pour y acc&#233;der directement.</p>
+
+      <!-- PARTIE 1 -->
+      <div style="margin-bottom:28px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <div style="height:2px;flex:1;background:var(--blue-s)"></div>
+          Partie 1 &#8212; Les Fondations
+          <div style="height:2px;flex:1;background:var(--blue-s)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <div class="sommaire-card" onclick="navTo('ch1')" style="cursor:pointer;background:var(--blue-s);border:1.5px solid var(--blue);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(39,131,222,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">1</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:1px">Chapitre 1</div>
+                <div style="font-size:.95rem;font-weight:800">La M&#233;thode des 4 Comptes</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">Automatiser la gestion de vos revenus en 4 comptes distincts.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--blue);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#127968; 4 Comptes</span>
+              <span style="background:var(--blue);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128200; R&#233;partition</span>
+              <span style="background:var(--blue);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+          <div class="sommaire-card" onclick="navTo('ch2')" style="cursor:pointer;background:var(--purple-s);border:1.5px solid var(--purple);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(124,92,191,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">2</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--purple);margin-bottom:1px">Chapitre 2</div>
+                <div style="font-size:.95rem;font-weight:800">Audit &amp; Optimisation</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">Analyser et optimiser chaque d&#233;pense pour lib&#233;rer du capital.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--purple);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128269; Diagnostic</span>
+              <span style="background:var(--purple);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128202; Audit</span>
+              <span style="background:var(--purple);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTIE 2 -->
+      <div style="margin-bottom:28px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <div style="height:2px;flex:1;background:var(--green-s)"></div>
+          Partie 2 &#8212; La Forteresse de S&#233;curit&#233;
+          <div style="height:2px;flex:1;background:var(--green-s)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <div class="sommaire-card" onclick="navTo('ch3')" style="cursor:pointer;background:var(--green-s);border:1.5px solid var(--green);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(70,161,113,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">3</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:1px">Chapitre 3</div>
+                <div style="font-size:.95rem;font-weight:800">Le Fonds d&rsquo;Urgence</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">Construire votre bouclier financier en 90 jours.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--green);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#127919; Calculateur</span>
+              <span style="background:var(--green);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128202; Progression</span>
+              <span style="background:var(--green);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+          <div class="sommaire-card" onclick="navTo('ch4')" style="cursor:pointer;background:var(--red-s);border:1.5px solid var(--red);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(229,100,88,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">4</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:1px">Chapitre 4</div>
+                <div style="font-size:.95rem;font-weight:800">La Guerre aux Dettes</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">&#201;liminer syst&#233;matiquement chaque dette pour lib&#233;rer votre cash-flow.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128179; Tableau dettes</span>
+              <span style="background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128202; Simulateur</span>
+              <span style="background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTIE 3 -->
+      <div style="margin-bottom:28px">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <div style="height:2px;flex:1;background:var(--orange-s)"></div>
+          Partie 3 &#8212; La Machine &#224; Capitaliser
+          <div style="height:2px;flex:1;background:var(--orange-s)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <div class="sommaire-card" onclick="navTo('ch5')" style="cursor:pointer;background:var(--orange-s);border:1.5px solid var(--orange);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(213,128,59,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">5</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--orange);margin-bottom:1px">Chapitre 5</div>
+                <div style="font-size:.95rem;font-weight:800">Les Int&#233;r&#234;ts Compos&#233;s</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">Ma&#238;triser la 8&#232;me merveille du monde pour faire travailler votre argent.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--orange);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128290; R&#232;gle des 72</span>
+              <span style="background:var(--orange);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128200; Simulateur</span>
+              <span style="background:var(--orange);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+          <div class="sommaire-card" onclick="navTo('ch6')" style="cursor:pointer;background:var(--teal-s);border:1.5px solid var(--teal);border-radius:12px;padding:20px 22px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(43,168,160,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0">6</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:1px">Chapitre 6</div>
+                <div style="font-size:.95rem;font-weight:800">Investir avec Intelligence</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px">PEA, ETF, Immobilier &#8212; choisir les bons v&#233;hicules selon votre profil.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:var(--teal);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129337; Profil investisseur</span>
+              <span style="background:var(--teal);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#128202; Allocation</span>
+              <span style="background:var(--teal);color:#fff;border-radius:10px;font-size:10px;padding:2px 8px;font-weight:600">&#129504; Quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+        <div onclick="navTo('conclusion')" style="cursor:pointer;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:14px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">&#127775;</span>
+          <div>
+            <div style="font-weight:800;font-size:.9rem">Conclusion &#8212; Votre Nouveau D&#233;part</div>
+            <div style="font-size:12px;color:var(--text2)">Bilan, badges de progression et feuille de route globale</div>
+          </div>
+          <span style="margin-left:auto;color:var(--text2);font-size:1.1rem">&#8594;</span>
+        </div>
+        <div onclick="navTo('annexes')" style="cursor:pointer;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:14px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.8rem">&#128206;</span>
+          <div>
+            <div style="font-weight:800;font-size:.9rem">Annexes &amp; Outils Pratiques</div>
+            <div style="font-size:12px;color:var(--text2)">R&#233;f&#233;rences rapides, r&#232;gles cl&#233;s et bilan global</div>
+          </div>
+          <span style="margin-left:auto;color:var(--text2);font-size:1.1rem">&#8594;</span>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:32px;padding:20px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
+        <div style="font-size:13px;color:var(--text2)">&#128190; <strong>Votre progression est sauvegard&#233;e automatiquement</strong> &#8212; vous pouvez reprendre &#224; tout moment, m&#234;me apr&#232;s fermeture du navigateur.</div>
+      </div>
+    </div>
+  </div>
+  <!-- HERO -->
+  <div class="hero" id="intro">
+    <div class="hero-badge">📚 Guide Interactif · Gestion Financière Personnelle</div>
+    <h1>Du <span class="accent">Chaos</span><br>à la Clarté</h1>
+    <p class="hero-sub">Un système complet de transformation financière — 6 chapitres, des outils interactifs et une progression sauvegardée automatiquement.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Chapitres</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Outils interactifs</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Sauvegarde auto</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">∞</div><div class="hero-stat-label">Accès illimité</div></div>
+    </div>
+  </div>
+
+  <div class="content">
+
+  <!-- INTRO -->
+  <div class="section">
+    <div class="part-header">
+      <div class="part-label">📖 Introduction</div>
+      <div class="part-title">Système de Gestion Financière Personnelle & Capitalisation</div>
+      <div class="part-desc">Le chaos financier n’est pas une fatalité. Avec les bonnes méthodes et un système clair, chacun peut reprendre le contrôle de son argent et construire un avenir plus serein.</div>
+    </div>
+    <div class="alert alert-blue">💾 <strong>Sauvegarde automatique active</strong> — Tous vos exercices, réponses et progressions sont enregistrés dans votre navigateur. Même après actualisation, vous retrouverez exactement où vous en étiez.</div>
+    <div class="cards-grid">
+      <div class="info-card"><div class="info-card-icon">🎯</div><h4>Méthode concrète</h4><p>Des systèmes éprouvés pour gérer revenus, dépenses et investissements.</p></div>
+      <div class="info-card"><div class="info-card-icon">🛠️</div><h4>Outils interactifs</h4><p>Tableaux, simulateurs et calculateurs pour agir, pas seulement lire.</p></div>
+      <div class="info-card"><div class="info-card-icon">🧠</div><h4>Quiz de validation</h4><p>Vérifiez votre compréhension chapitre par chapitre avec des retours immédiats.</p></div>
+      <div class="info-card"><div class="info-card-icon">💾</div><h4>Progression sauvegardée</h4><p>Vos données persistent automatiquement, sans connexion requise.</p></div>
+    </div>
+  </div>
+
+  <!-- ====== PARTIE 1 ====== -->
+  <div class="section" id="ch1">
+    <div class="part-header" style="border-left-color:var(--blue);">
+      <div class="part-label" style="color:var(--blue)">🌟 Partie 1 — Les Fondations</div>
+      <div class="part-title">Bâtir un système solide</div>
+      <div class="part-desc">Chapitres 1 & 2 : automatiser votre gestion et auditer votre situation financière.</div>
+    </div>
+    <div class="chapter-badge" style="background:var(--blue-s);color:var(--blue)">🏦 Chapitre 1</div>
+    <h2 class="chapter-title">La Méthode des 4 Comptes</h2>
+    <p class="chapter-sub">L’Automatisation — Mettre en place un système simple et automatisé pour gérer efficacement chaque revenu.</p>
+
+    <div class="cards-grid">
+      <div class="compte-card" style="background:var(--blue-s);border-color:var(--blue)"><div class="compte-icon">🏠</div><div class="compte-num">Compte 1</div><h3>Dépenses Essentielles</h3><ul><li>Logement</li><li>Alimentation</li><li>Transport</li><li>Santé & Éducation</li></ul></div>
+      <div class="compte-card" style="background:var(--green-s);border-color:var(--green)"><div class="compte-icon">🛡️</div><div class="compte-num">Compte 2</div><h3>Fonds de Sécurité</h3><ul><li>Urgence médicale</li><li>Perte de revenu</li><li>Réparations</li></ul></div>
+      <div class="compte-card" style="background:var(--orange-s);border-color:var(--orange)"><div class="compte-icon">📈</div><div class="compte-num">Compte 3</div><h3>Investissement</h3><ul><li>ETF & Actions</li><li>Immobilier</li><li>Formations</li></ul></div>
+      <div class="compte-card" style="background:var(--red-s);border-color:var(--red)"><div class="compte-icon">✈️</div><div class="compte-num">Compte 4</div><h3>Liberté & Plaisir</h3><ul><li>Voyages & Loisirs</li><li>Restaurants</li><li>Passions</li></ul></div>
+    </div>
+
+    <!-- OUTIL: Répartition -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon-wrap" style="background:var(--blue-s)">💰</div>
+        <h4>Tableau de Répartition des Revenus</h4>
+        <span class="tool-badge-label">Outil</span>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Revenu mensuel net (€) :</label>
+        <input class="form-input" type="number" id="income1" placeholder="ex: 2500" min="0" oninput="saveAndUpdate('income1','rep')"><span style="font-size:13px">€</span>
+      </div>
+      <div id="repBars" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;"></div>
+    </div>
+
+    <!-- Règles d'or -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">⭐ Règles d’or</h3>
+    <div class="checklist" id="cl-ch1"></div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-wrap" id="qwrap1">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 1</span></div>
+      <div class="quiz-meta" id="qmeta1">Validez vos connaissances sur la méthode des 4 comptes</div>
+      <div id="qbody1"></div>
+      <div class="quiz-score-view" id="qscore1"></div>
+    </div>
+  </div>
+
+  <!-- CH2 -->
+  <div class="section" id="ch2">
+    <div class="chapter-badge" style="background:var(--purple-s);color:var(--purple)">🔍 Chapitre 2</div>
+    <h2 class="chapter-title">Audit et Optimisation Radicales</h2>
+    <p class="chapter-sub">Analyser sa situation financière pour identifier les dépenses inutiles et optimiser chaque euro.</p>
+
+    <!-- Diagnostic -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--purple-s)">🎯</div><h4>Diagnostic Financier — Mon Score</h4><span class="tool-badge-label">Outil</span></div>
+      <div id="diagQuestions"></div>
+      <button class="btn btn-primary" onclick="calcDiag()" style="margin-top:12px">Calculer mon score 🎯</button>
+      <div id="diagResultBox" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- Audit table -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--blue-s)">📊</div><h4>Tableau d’Audit Financier</h4><span class="tool-badge-label">Outil</span></div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Source / Dépense</th><th>Catégorie</th><th>Montant (€)</th><th>Type</th><th></th></tr></thead>
+          <tbody id="auditBody"></tbody>
+          <tfoot><tr class="total-row"><td colspan="2">Solde disponible</td><td colspan="2" id="auditSolde" style="color:var(--green);font-weight:900;">—</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <button class="add-row-btn" onclick="addAuditRow(true)">+ Ajouter une ligne</button>
+    </div>
+
+    <!-- Fuites -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--red-s)">🔍</div><h4>Tableau des Fuites Financières</h4><span class="tool-badge-label">Outil</span></div>
+      <div id="fuitesTable"></div>
+      <button class="add-row-btn" onclick="addFuiteRow(true)">+ Ajouter une fuite</button>
+    </div>
+
+    <!-- Calculateur économies -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--green-s)">📈</div><h4>Calculateur d’Économies Annuelles</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">💸 Économies mensuelles :</label><input type="range" class="form-range" id="sv2" min="0" max="1500" value="200" oninput="saveAndCalc2()"><span class="form-val" id="sv2v">200€</span></div>
+      <div class="form-row"><label class="form-label">📈 Rendement annuel (%) :</label><input type="range" class="form-range" id="rt2" min="0" max="15" value="7" step="0.5" oninput="saveAndCalc2()"><span class="form-val" id="rt2v">7%</span></div>
+      <div class="form-row"><label class="form-label">⏳ Durée :</label><input type="range" class="form-range" id="yr2" min="1" max="30" value="10" oninput="saveAndCalc2()"><span class="form-val" id="yr2v">10 ans</span></div>
+      <div class="result-box" id="calc2result"><div><div class="result-box-label">Capital avec intérêts composés</div><div class="result-box-label" id="calc2simple" style="font-size:11px;opacity:.7"></div></div><div class="result-box-value" id="calc2val">—</div></div>
+    </div>
+
+    <!-- Checklist ch2 -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">✅ Check-list du Chapitre 2</h3>
+    <div class="checklist" id="cl-ch2"></div>
+
+    <!-- Quiz 2 -->
+    <div class="quiz-wrap" id="qwrap2">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 2</span></div>
+      <div class="quiz-meta">Validez vos connaissances sur l’audit financier</div>
+      <div id="qbody2"></div>
+      <div class="quiz-score-view" id="qscore2"></div>
+    </div>
+  </div>
+
+  <!-- ====== PARTIE 2 : FORTERESSE DE SÉCURITÉ ====== -->
+  <div class="section" id="ch3">
+    <div class="part-header" style="border-left-color:var(--green)">
+      <div class="part-label" style="color:var(--green)">🛡️ Partie 2 — La Forteresse de Sécurité</div>
+      <div class="part-title">Construire votre bouclier financier</div>
+      <div class="part-desc">Chapitres 3 & 4 : éliminer les vulnérabilités financières et détruire les dettes.</div>
+    </div>
+    <div class="chapter-badge" style="background:var(--green-s);color:var(--green)">🛡️ Chapitre 3</div>
+    <h2 class="chapter-title">Le Fonds d’Urgence — Plan 90 Jours</h2>
+    <p class="chapter-sub">Constituer une réserve de 3 à 6 mois de dépenses pour protéger votre système contre les aléas de la vie.</p>
+
+    <div class="alert alert-green">💡 <strong>Règle fondamentale :</strong> Votre fonds d’urgence doit être LIQUIDE (accessible en 24h), SÉPARÉ (compte distinct) et SACRÉ (utilisé uniquement pour les vraies urgences).</div>
+
+    <div class="cards-grid">
+      <div class="info-card"><div class="info-card-icon">🎯</div><h4>Objectif minimal</h4><p>3 mois de dépenses essentielles — pour les revenus stables.</p></div>
+      <div class="info-card"><div class="info-card-icon">💪</div><h4>Objectif idéal</h4><p>6 mois de dépenses — pour les indépendants et freelances.</p></div>
+      <div class="info-card"><div class="info-card-icon">⏱️</div><h4>Plan 90 jours</h4><p>Constitution progressive en 3 mois avec des étapes hebdomadaires.</p></div>
+    </div>
+
+    <!-- Plan 90 jours timeline -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">Le Plan 90 Jours</h3>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--blue);color:#fff">M1</div><div class="timeline-content"><h4>💣 Mois 1 — L’Élan</h4><p>Ouvrir un compte livret dédié. Définir l’objectif en euros. Programmer le 1er virement automatique (10% du revenu minimum).</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--orange);color:#fff">M2</div><div class="timeline-content"><h4>🔧 Mois 2 — L’Accélération</h4><p>Identifier une source de revenus supplémentaires (vente d’objets, heures supplémentaires). Toute rentrée imprévue va directement dans le fonds.</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--green);color:#fff">M3</div><div class="timeline-content"><h4>🏆 Mois 3 — La Forteresse</h4><p>Vérifier l’objectif atteint. Ajuster le virement permanent. Débloquer le chapitre suivant : la chasse aux dettes.</p></div></div>
+    </div>
+
+    <!-- OUTIL: Calculateur objectif fonds urgence -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--green-s)">🎯</div><h4>Calculateur d’Objectif — Mon Fonds d’Urgence</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">Dépenses essentielles/mois (€) :</label><input class="form-input" type="number" id="fu_dep" placeholder="ex: 1200" oninput="saveAndCalcFU()"></div>
+      <div class="form-row"><label class="form-label">Mois de couverture souhaité :</label>
+        <select class="form-input" id="fu_mois" onchange="saveAndCalcFU()" style="max-width:160px">
+          <option value="3">3 mois (minimal)</option>
+          <option value="6" selected>6 mois (idéal)</option>
+          <option value="12">12 mois (maximal)</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Montant déjà épargné (€) :</label><input class="form-input" type="number" id="fu_actuel" placeholder="ex: 500" oninput="saveAndCalcFU()"></div>
+      <div class="form-row"><label class="form-label">Épargne mensuelle disponible (€) :</label><input class="form-input" type="number" id="fu_epargne" placeholder="ex: 300" oninput="saveAndCalcFU()"></div>
+      <div id="fu_results" style="margin-top:16px"></div>
+    </div>
+
+    <!-- Suivi de progression -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--teal-s)">📊</div><h4>Suivi de Progression — Fonds d’Urgence</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">Montant actuel de mon fonds (€) :</label><input class="form-input" type="number" id="fu_current" placeholder="0" oninput="saveAndUpdateFUProgress()"></div>
+      <div class="form-row"><label class="form-label">Mon objectif total (€) :</label><input class="form-input" type="number" id="fu_target" placeholder="ex: 7200" oninput="saveAndUpdateFUProgress()"></div>
+      <div id="fu_progress_display" style="margin-top:16px"></div>
+    </div>
+
+    <!-- Checklist ch3 -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">✅ Check-list — Fonds d’Urgence</h3>
+    <div class="checklist" id="cl-ch3"></div>
+
+    <!-- Quiz 3 -->
+    <div class="quiz-wrap" id="qwrap3">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 3</span></div>
+      <div class="quiz-meta">Validez vos connaissances sur le fonds d’urgence</div>
+      <div id="qbody3"></div>
+      <div class="quiz-score-view" id="qscore3"></div>
+    </div>
+  </div>
+
+  <!-- CH4 : DETTES -->
+  <div class="section" id="ch4">
+    <div class="chapter-badge" style="background:var(--red-s);color:var(--red)">⚔️ Chapitre 4</div>
+    <h2 class="chapter-title">La Guerre contre les Dettes</h2>
+    <p class="chapter-sub">Identifier, prioriser et éliminer systématiquement chaque dette pour libérer votre flux de trésorerie.</p>
+
+    <div class="cards-grid">
+      <div class="info-card"><div class="info-card-icon">👍</div><h4>Bonne dette</h4><p>Génère un actif ou des revenus futurs : immobilier locatif, formation professionnelle.</p></div>
+      <div class="info-card"><div class="info-card-icon">👎</div><h4>Mauvaise dette</h4><p>Financement de dépenses courantes, crédit conso, découvert chronique.</p></div>
+      <div class="info-card"><div class="info-card-icon">🛠️</div><h4>Méthode Avalanche</h4><p>Rembourser en priorité la dette au taux le plus élevé — optimal mathématiquement.</p></div>
+      <div class="info-card"><div class="info-card-icon">❄️</div><h4>Méthode Boule de Neige</h4><p>Rembourser d’abord la plus petite dette — optimal psychologiquement.</p></div>
+    </div>
+
+    <!-- Tableau des dettes -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--red-s)">💳</div><h4>Tableau de Mes Dettes</h4><span class="tool-badge-label">Outil</span></div>
+      <div style="overflow-x:auto">
+        <table class="data-table" id="debtTable">
+          <thead><tr><th>Nom de la dette</th><th>Solde (€)</th><th>Taux (%)</th><th>Mensualité min. (€)</th><th>Priorité</th><th></th></tr></thead>
+          <tbody id="debtBody"></tbody>
+          <tfoot><tr class="total-row"><td>TOTAL</td><td id="debtTotal">—</td><td>—</td><td id="debtMinTotal">—</td><td colspan="2"></td></tr></tfoot>
+        </table>
+      </div>
+      <button class="add-row-btn" onclick="addDebtRow(true)">+ Ajouter une dette</button>
+    </div>
+
+    <!-- Plan de remboursement -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--orange-s)">📊</div><h4>Simulateur de Remboursement</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="alert alert-blue" style="margin-bottom:16px">💡 Entrez vos dettes dans le tableau ci-dessus, puis configurez votre budget de remboursement mensuel.</div>
+      <div class="form-row"><label class="form-label">Budget mensuel total pour dettes (€) :</label><input class="form-input" type="number" id="debt_budget" placeholder="ex: 600" oninput="saveAndSimulateDebt()"></div>
+      <div class="form-row">
+        <label class="form-label">Méthode :</label>
+        <select class="form-input" id="debt_method" onchange="saveAndSimulateDebt()" style="max-width:200px">
+          <option value="avalanche">Avalanche (taux le plus élevé)</option>
+          <option value="snowball">Boule de neige (solde le plus faible)</option>
+        </select>
+      </div>
+      <div id="debtSimResult" style="margin-top:16px"></div>
+    </div>
+
+    <!-- Défi anti-dettes -->
+    <div class="defi-card">
+      <div style="font-size:2.5rem;margin-bottom:12px">⚔️</div>
+      <div class="defi-title">Défi — 30 jours sans nouvelle dette</div>
+      <div class="defi-desc">Aucun crédit impulsif, aucun découvert non planifié. Cochez chaque semaine réussie.</div>
+      <div class="defi-days" id="defiDebt"></div>
+    </div>
+
+    <!-- Checklist ch4 -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">✅ Check-list — La Guerre aux Dettes</h3>
+    <div class="checklist" id="cl-ch4"></div>
+
+    <!-- Quiz 4 -->
+    <div class="quiz-wrap" id="qwrap4">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 4</span></div>
+      <div class="quiz-meta">Validez vos connaissances sur la gestion des dettes</div>
+      <div id="qbody4"></div>
+      <div class="quiz-score-view" id="qscore4"></div>
+    </div>
+  </div>
+
+  <!-- ====== PARTIE 3 : MACHINE À CAPITALISER ====== -->
+  <div class="section" id="ch5">
+    <div class="part-header" style="border-left-color:var(--orange)">
+      <div class="part-label" style="color:var(--orange)">📈 Partie 3 — La Machine à Capitaliser</div>
+      <div class="part-title">Faire travailler votre argent</div>
+      <div class="part-desc">Chapitres 5 & 6 : comprendre les lois de la croissance et investir avec intelligence.</div>
+    </div>
+    <div class="chapter-badge" style="background:var(--orange-s);color:var(--orange)">📈 Chapitre 5</div>
+    <h2 class="chapter-title">Les Lois de la Croissance — Intérêts Composés</h2>
+    <p class="chapter-sub">Comprendre la 8ème merveille du monde selon Einstein et l’utiliser à votre avantage.</p>
+
+    <div class="citation">« Les intérêts composés sont la huitième merveille du monde. Celui qui les comprend les gagne ; celui qui ne les comprend pas les paie. » — Albert Einstein</div>
+
+    <div class="cards-grid">
+      <div class="info-card"><div class="info-card-icon">⏳</div><h4>Le temps est votre meilleur allié</h4><p>1€ investi à 20 ans vaut bien plus que 1€ investi à 40 ans, même montant.</p></div>
+      <div class="info-card"><div class="info-card-icon">🔄</div><h4>La règle des 72</h4><p>Divisez 72 par votre taux de rendement annuel pour connaître le nombre d’années pour doubler votre capital.</p></div>
+      <div class="info-card"><div class="info-card-icon">🌱</div><h4>L’effet boule de neige</h4><p>Vos intérêts génèrent des intérêts. L’accélération devient exponentielle dans le temps.</p></div>
+      <div class="info-card"><div class="info-card-icon">💰</div><h4>Commencer petit</h4><p>50€/mois pendant 30 ans à 7% = plus de 60 000€. La régularité prime sur le montant.</p></div>
+    </div>
+
+    <!-- Règle des 72 -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--orange-s)">🔢</div><h4>La Règle des 72 — Calculateur</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">Taux de rendement annuel (%) :</label><input class="form-input" type="number" id="r72" placeholder="ex: 7" min="0.1" oninput="saveAndCalcR72()"></div>
+      <div id="r72result" style="margin-top:12px"></div>
+    </div>
+
+    <!-- Simulateur capitalisation -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--orange-s)">📈</div><h4>Simulateur de Capitalisation</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">Capital initial (€) :</label><input class="form-input" type="number" id="cap_init" placeholder="0" oninput="saveAndCalcCap()"></div>
+      <div class="form-row"><label class="form-label">Versement mensuel (€) :</label><input type="range" class="form-range" id="cap_monthly" min="0" max="2000" value="300" oninput="saveAndCalcCap()"><span class="form-val" id="cap_monthly_v">300€</span></div>
+      <div class="form-row"><label class="form-label">Rendement annuel (%) :</label><input type="range" class="form-range" id="cap_rate" min="1" max="15" value="7" step="0.5" oninput="saveAndCalcCap()"><span class="form-val" id="cap_rate_v">7%</span></div>
+      <div class="form-row"><label class="form-label">Durée d’investissement :</label><input type="range" class="form-range" id="cap_years" min="1" max="40" value="20" oninput="saveAndCalcCap()"><span class="form-val" id="cap_years_v">20 ans</span></div>
+      <div id="cap_results" style="margin-top:16px"></div>
+      <div style="margin-top:16px;overflow-x:auto">
+        <table class="data-table" id="cap_table"><thead><tr><th>Année</th><th>Versements cumulés</th><th>Gains d’intérêts</th><th>Capital total</th></tr></thead><tbody id="cap_table_body"></tbody></table>
+      </div>
+    </div>
+
+    <!-- Checklist ch5 -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">✅ Check-list — Intérêts Composés</h3>
+    <div class="checklist" id="cl-ch5"></div>
+
+    <!-- Quiz 5 -->
+    <div class="quiz-wrap" id="qwrap5">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 5</span></div>
+      <div class="quiz-meta">Validez vos connaissances sur les intérêts composés</div>
+      <div id="qbody5"></div>
+      <div class="quiz-score-view" id="qscore5"></div>
+    </div>
+  </div>
+
+  <!-- CH6 : INVESTIR -->
+  <div class="section" id="ch6">
+    <div class="chapter-badge" style="background:var(--purple-s);color:var(--purple)">🌍 Chapitre 6</div>
+    <h2 class="chapter-title">Investir avec Intelligence</h2>
+    <p class="chapter-sub">PEA, ETF, Immobilier — choisir les bons véhicules d’investissement selon votre profil et vos objectifs.</p>
+
+    <div class="cards-grid">
+      <div class="info-card"><div class="info-card-icon">🇫🇷</div><h4>PEA</h4><p>Plan d’Épargne en Actions. Enveloppe fiscale avantageuse, jusqu’à 150 000€. Idéal pour ETF européens.</p></div>
+      <div class="info-card"><div class="info-card-icon">📈</div><h4>ETF (Trackers)</h4><p>Fonds indiciels passifs, très diversifiés, frais faibles. Suivent un indice (CAC40, MSCI World...).</p></div>
+      <div class="info-card"><div class="info-card-icon">🏢</div><h4>Immobilier</h4><p>Effet de levier bancaire, revenus locatifs, valorisation sur le long terme. SCPI pour commencer sans gestion.</p></div>
+      <div class="info-card"><div class="info-card-icon">💼</div><h4>Assurance-Vie</h4><p>Enveloppe polyvalente, transmission avantageuse, accès fonds euros (sécurisés) et unités de compte.</p></div>
+    </div>
+
+    <!-- Profil investisseur -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--purple-s)">🧑‍💼</div><h4>Mon Profil d’Investisseur</h4><span class="tool-badge-label">Outil</span></div>
+      <div id="investorQuestions"></div>
+      <button class="btn btn-primary" onclick="calcInvestorProfile()" style="margin-top:16px">Découvrir mon profil 🎯</button>
+      <div id="investorResult" style="margin-top:20px"></div>
+    </div>
+
+    <!-- Feuille d'allocation -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--teal-s)">📈</div><h4>Feuille d’Allocation des Investissements</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="alert alert-blue" style="margin-bottom:16px">💡 Définissez votre allocation cible et suivez l’évolution de votre portefeuille.</div>
+      <div id="allocTable"></div>
+      <div style="margin-top:16px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px">Allocation visuelle</div>
+        <div class="alloc-chart" id="allocChart"></div>
+        <div class="alloc-legend" id="allocLegend"></div>
+      </div>
+      <button class="add-row-btn" onclick="addAllocRow(true)">+ Ajouter une classe</button>
+    </div>
+
+    <!-- Simulateur portefeuille -->
+    <div class="tool-card">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--blue-s)">🚀</div><h4>Simulateur de Portefeuille</h4><span class="tool-badge-label">Outil</span></div>
+      <div class="form-row"><label class="form-label">Capital actuel (€) :</label><input class="form-input" type="number" id="pf_capital" placeholder="ex: 5000" oninput="saveAndCalcPortfolio()"></div>
+      <div class="form-row"><label class="form-label">Apport mensuel (€) :</label><input type="range" class="form-range" id="pf_apport" min="0" max="3000" value="500" oninput="saveAndCalcPortfolio()"><span class="form-val" id="pf_apport_v">500€</span></div>
+      <div class="form-row"><label class="form-label">Scénario rendement :</label>
+        <select class="form-input" id="pf_scenario" onchange="saveAndCalcPortfolio()" style="max-width:220px">
+          <option value="4">Conservateur (4%/an)</option>
+          <option value="7" selected>Modéré (7%/an)</option>
+          <option value="10">Dynamique (10%/an)</option>
+          <option value="12">Très dynamique (12%/an)</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Horizon d’investissement :</label><input type="range" class="form-range" id="pf_horizon" min="1" max="40" value="25" oninput="saveAndCalcPortfolio()"><span class="form-val" id="pf_horizon_v">25 ans</span></div>
+      <div id="pf_results" style="margin-top:16px"></div>
+    </div>
+
+    <!-- Checklist ch6 -->
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">✅ Check-list — Investir avec Intelligence</h3>
+    <div class="checklist" id="cl-ch6"></div>
+
+    <!-- Quiz 6 -->
+    <div class="quiz-wrap" id="qwrap6">
+      <div class="quiz-header"><span style="font-size:1.3rem">🧠</span><span class="quiz-title">Quiz — Chapitre 6</span></div>
+      <div class="quiz-meta">Validez vos connaissances sur l’investissement</div>
+      <div id="qbody6"></div>
+      <div class="quiz-score-view" id="qscore6"></div>
+    </div>
+  </div>
+
+  <!-- ====== CONCLUSION ====== -->
+  <div class="section" id="conclusion">
+    <div class="chapter-badge" style="background:var(--green-s);color:var(--green)">🌟 Conclusion</div>
+    <h2 class="chapter-title">Votre Nouveau Départ</h2>
+    <div class="conclusion-hero">
+      <h3>🏆 Félicitations !</h3>
+      <p>Vous avez parcouru un système complet de transformation financière. Ce n’est pas une fin — c’est le début de votre liberté financière.</p>
+    </div>
+
+    <h3 style="font-size:1rem;font-weight:700;margin:24px 0 16px">🏅 Vos badges de progression</h3>
+    <div class="milestones" id="milestonesBox"></div>
+
+    <h3 style="font-size:1rem;font-weight:700;margin:28px 0 12px">🗺️ Votre feuille de route globale</h3>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--blue);color:#fff">1</div><div class="timeline-content"><h4>Mois 1–2 — Les Fondations</h4><p>Ouvrir 4 comptes, automatiser les virements, réaliser l’audit complet.</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--green);color:#fff">2</div><div class="timeline-content"><h4>Mois 3–5 — La Forteresse</h4><p>Constituer le fonds d’urgence de 3 mois. Attaquer les dettes à fort taux.</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--orange);color:#fff">3</div><div class="timeline-content"><h4>Mois 6–12 — La Machine</h4><p>Atteindre 6 mois de fonds d’urgence. Ouvrir PEA, premiers ETF.</p></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--purple);color:#fff">4</div><div class="timeline-content"><h4>Année 2+ — La Capitalisation</h4><p>Investir régulièrement, diversifier, augmenter progressivement les versements.</p></div></div>
+    </div>
+
+    <div class="citation">« La richesse ne repose pas sur le montant de votre revenu, mais sur la qualité de vos décisions quotidiennes et votre discipline financière. »</div>
+  </div>
+
+  <!-- ====== ANNEXES ====== -->
+  <div class="section" id="annexes">
+    <div class="chapter-badge" style="background:var(--surface2);color:var(--text2)">📎 Annexes</div>
+    <h2 class="chapter-title">Outils Pratiques & Références</h2>
+
+    <div class="annexe-grid">
+      <div class="annexe-card"><h4>🏦 Méthode des 4 Comptes</h4><ul><li>Essentielles : 50% du revenu</li><li>Sécurité : 10% du revenu</li><li>Investissement : 20% du revenu</li><li>Liberté : 20% du revenu</li></ul></div>
+      <div class="annexe-card"><h4>🛡️ Fonds d’Urgence</h4><ul><li>Salarié stable : 3 mois</li><li>Freelance/indép : 6 mois</li><li>Entrepreneur : 12 mois</li><li>Livret A ou LDDS recommandé</li></ul></div>
+      <div class="annexe-card"><h4>⚔️ Ordre de remboursement</h4><ul><li>1. Découvert bancaire</li><li>2. Crédit renouvelable</li><li>3. Crédit conso</li><li>4. Crédit auto</li><li>5. Crédit immobilier</li></ul></div>
+      <div class="annexe-card"><h4>📈 Véhicules d’investissement</h4><ul><li>PEA : plafond 150k€</li><li>Assurance-vie : souplesse</li><li>ETF MSCI World : diversif.</li><li>SCPI : immobilier passif</li></ul></div>
+      <div class="annexe-card"><h4>🔢 Règles clés</h4><ul><li>Règle des 72 : 72 ÷ taux = ans ×2</li><li>50/30/20 : essen./plaisirs/épargne</li><li>Fonds urgence avant investir</li><li>Dettes &gt; 5% : rembourser d’abord</li></ul></div>
+      <div class="annexe-card"><h4>📊 Indicateurs à suivre</h4><ul><li>Taux d’épargne mensuel (%)</li><li>Progression fonds urgence</li><li>Solde total des dettes</li><li>Valeur du portefeuille</li></ul></div>
+    <div class="annexe-card" style="grid-column:1 / -1;border:2px solid var(--red);background:var(--red-s)"><h4>⚖️ Droits d’auteur</h4><p style="font-size:13px;line-height:1.6;color:var(--text)"><strong>2026 Durand AHOUNOU. Tous droits réservés.</strong><br />Ce guide, son contenu, ses textes, ses outils, ses calculateurs et sa structure sont protégés par le droit d’auteur. Toute reproduction, copie, modification, distribution, revente, partage public ou utilisation commerciale sans autorisation écrite est strictement interdite. Toute violation pourra entraîner des poursuites judiciaires.</p></div>
+    </div>
+
+    <!-- Bilan global -->
+    <div class="tool-card" style="margin-top:32px">
+      <div class="tool-card-header"><div class="tool-icon-wrap" style="background:var(--blue-s)">📊</div><h4>Bilan de Progression Global</h4><span class="tool-badge-label">Outil</span></div>
+      <div id="globalBilan"></div>
+    </div>
+
+    <div class="alert alert-green" style="margin-top:24px">💾 <strong>Vos données sont sauvegardées localement</strong> dans votre navigateur. Pour réinitialiser votre progression, cliquez ici :
+      <button class="btn btn-danger btn-sm" style="margin-left:12px" onclick="confirmReset()">Réinitialiser</button>
+    </div>
+  </div>
+
+
+</div><!-- end .content -->
+</div><!-- end .main -->
+<script>
+'use strict';
+
+// ============================================================
+// STATE MANAGER — localStorage avec fallback mémoire
+// ============================================================
+const S = {
+  _mem: {},
+  get(k, def) {
+    try { const v = localStorage.getItem('dcc_' + k); return v !== null ? JSON.parse(v) : def; }
+    catch(e) { return k in S._mem ? S._mem[k] : def; }
+  },
+  set(k, v) {
+    try { localStorage.setItem('dcc_' + k, JSON.stringify(v)); }
+    catch(e) { S._mem[k] = v; }
+    showSaveToast();
+  },
+  clear() {
+    try {
+      Object.keys(localStorage).filter(k => k.startsWith('dcc_')).forEach(k => localStorage.removeItem(k));
+    } catch(e) {}
+    S._mem = {};
+  }
+};
+
+let toastTimeout;
+function showSaveToast() {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  clearTimeout(toastTimeout);
+  t.classList.add('show');
+  const si = document.getElementById('saveIndicator');
+  if (si) { si.classList.add('show'); }
+  toastTimeout = setTimeout(() => {
+    t.classList.remove('show');
+    if (si) si.classList.remove('show');
+  }, 1800);
+}
+
+function confirmReset() {
+  if (confirm('Réinitialiser toute votre progression ? Cette action est irréversible.')) {
+    S.clear();
+    location.reload();
+  }
+}
+
+// ============================================================
+// NAVIGATION SIDEBAR
+// ============================================================
+function navTo(id) {
+  closeSidebar();
+  // Small delay so sidebar closes before scroll (mobile)
+  setTimeout(function() {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var topbarH = 52; // height of the fixed topbar
+    var rect = el.getBoundingClientRect();
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var target = rect.top + scrollTop - topbarH - 12;
+    window.scrollTo({ top: target, behavior: 'smooth' });
+    // Update sidebar active link
+    document.querySelectorAll('.sidebar-link').forEach(function(a) {
+      a.classList.remove('active');
+      if (a.getAttribute('data-section') === id) a.classList.add('active');
+    });
+  }, 50);
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = Math.min(100, Math.round((h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100)) || 0;
+  const pb = document.getElementById('topProgress');
+  const pp = document.getElementById('topPct');
+  if (pb) pb.style.width = pct + '%';
+  if (pp) pp.textContent = pct + '%';
+  updateMilestones();
+}, { passive: true });
+
+// ============================================================
+// CHAPTER 1 — RÉPARTITION
+// ============================================================
+const REP_CONFIG = [
+  { label: '🏠 Dépenses essentielles', pct: 0.50, color: '#2783DE' },
+  { label: '🛡️ Fonds de sécurité', pct: 0.10, color: '#46A171' },
+  { label: '📈 Investissement', pct: 0.20, color: '#D5803B' },
+  { label: '✈️ Liberté & plaisir', pct: 0.20, color: '#E56458' }
+];
+
+function renderRep() {
+  const container = document.getElementById('repBars');
+  if (!container) return;
+  const val = parseFloat(document.getElementById('income1')?.value) || 0;
+  container.innerHTML = REP_CONFIG.map(c => {
+    const amt = val ? (val * c.pct).toFixed(0) : '—';
+    const w = (c.pct * 100);
+    return `<div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:220px;font-size:13px;font-weight:500">${c.label} (${Math.round(w)}%)</div>
+      <div style="flex:1;height:10px;background:var(--surface2);border-radius:5px;overflow:hidden">
+        <div style="width:${w}%;height:100%;background:${c.color};border-radius:5px;"></div>
+      </div>
+      <div style="width:80px;text-align:right;font-weight:700;color:${c.color};font-size:13px">${val ? amt + '€' : '—'}</div>
+    </div>`;
+  }).join('');
+}
+
+function saveAndUpdate(id, type) {
+  const el = document.getElementById(id);
+  if (el) S.set(id, el.value);
+  if (type === 'rep') renderRep();
+}
+
+// ============================================================
+// CHAPTER 1 — CHECKLIST RÈGLES D'OR
+// ============================================================
+const RULES_CH1 = [
+  'Ne jamais mélanger les 4 comptes',
+  'Automatiser les virements dès réception du salaire',
+  'Réviser son système chaque trimestre',
+  'Utiliser le fonds d’urgence uniquement pour les vraies urgences',
+  'Investir régulièrement, quelle que soit la somme'
+];
+
+// ============================================================
+// CHAPTER 2 — DIAGNOSTIC
+// ============================================================
+const DIAG_DATA = [
+  { q: 'Je connais précisément mes revenus mensuels nets', opts: ['Pas du tout','Un peu','Assez bien','Parfaitement'] },
+  { q: 'Je suis mes dépenses chaque mois', opts: ['Jamais','Rarement','Souvent','Toujours'] },
+  { q: 'J’ai une épargne de sécurité (3+ mois)', opts: ['Non','En cours','1–2 mois','3+ mois'] },
+  { q: 'J’investis régulièrement', opts: ['Jamais','Parfois','Souvent','Chaque mois'] },
+  { q: 'Je connais tous mes abonnements et dépenses récurrentes', opts: ['Non','Vaguement','La plupart','Tous'] }
+];
+
+function renderDiag() {
+  const saved = S.get('diag', {});
+  const container = document.getElementById('diagQuestions');
+  if (!container) return;
+  container.innerHTML = DIAG_DATA.map((d, qi) =>
+    `<div style="margin-bottom:18px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">${qi+1}. ${d.q}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${d.opts.map((o, oi) =>
+          `<button class="diag-opt ${saved[qi] == oi ? 'sel' : ''}" 
+            style="padding:8px 16px;border:1.5px solid ${saved[qi]==oi ? 'var(--blue)' : 'var(--border)'};border-radius:20px;cursor:pointer;font-size:13px;background:${saved[qi]==oi ? 'var(--blue)' : 'var(--bg)'};color:${saved[qi]==oi ? '#fff' : 'var(--text)'};transition:all .15s;font-family:inherit;"
+            onclick="selectDiag(${qi},${oi},this)">${o}</button>`
+        ).join('')}
+      </div>
+    </div>`
+  ).join('');
+  const rb = document.getElementById('diagResultBox');
+  const savedResult = S.get('diagResult', null);
+  if (savedResult && rb) rb.innerHTML = savedResult;
+}
+
+function selectDiag(qi, oi, btn) {
+  const saved = S.get('diag', {});
+  saved[qi] = oi;
+  S.set('diag', saved);
+  // Update button styles
+  const allBtns = document.querySelectorAll('#diagQuestions .diag-opt');
+  // re-render to reflect
+  renderDiag();
+}
+
+function calcDiag() {
+  const saved = S.get('diag', {});
+  let total = 0;
+  for (let i = 0; i < 5; i++) total += (saved[i] || 0);
+  const levels = [
+    { min: 0, label: 'Débutant 🌱', msg: 'Pas de panique — ce guide est fait pour vous !', color: 'var(--red)', bg: 'var(--red-s)' },
+    { min: 4, label: 'En progression 📈', msg: 'Vous avancez dans la bonne direction.', color: 'var(--orange)', bg: 'var(--orange-s)' },
+    { min: 7, label: 'Bon niveau 👍', msg: 'Vous avez de bonnes bases — optimisez encore.', color: '#D4A017', bg: '#FDF8E7' },
+    { min: 10, label: 'Très bon niveau ⭐', msg: 'Vous gérez bien vos finances.', color: 'var(--green)', bg: 'var(--green-s)' },
+    { min: 13, label: 'Excellent 🏆', msg: 'Expert financier confirmé !', color: 'var(--blue)', bg: 'var(--blue-s)' }
+  ];
+  let lv = levels[0];
+  for (const l of levels) if (total >= l.min) lv = l;
+  const html = `<div style="padding:16px;border-radius:var(--r);background:${lv.bg};border:1px solid ${lv.color}">
+    <div style="font-size:1.1rem;font-weight:800;color:${lv.color};margin-bottom:4px">${lv.label}</div>
+    <div style="font-size:13px">Score : ${total}/15 — ${lv.msg}</div>
+    <div style="margin-top:10px;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden">
+      <div style="width:${Math.round(total/15*100)}%;height:100%;background:${lv.color};border-radius:4px;transition:width .6s"></div>
+    </div>
+  </div>`;
+  const rb = document.getElementById('diagResultBox');
+  if (rb) rb.innerHTML = html;
+  S.set('diagResult', html);
+}
+
+// ============================================================
+// CHAPTER 2 — AUDIT TABLE
+// ============================================================
+const DEFAULT_AUDIT = [
+  { name: 'Salaire principal', cat: 'Revenu', amt: 2500, type: 'revenu' },
+  { name: 'Loyer', cat: 'Logement', amt: 800, type: 'depense' },
+  { name: 'Alimentation', cat: 'Nourriture', amt: 400, type: 'depense' }
+];
+
+function renderAuditTable() {
+  const rows = S.get('auditRows', DEFAULT_AUDIT);
+  const body = document.getElementById('auditBody');
+  if (!body) return;
+  body.innerHTML = rows.map((r, i) => `
+    <tr>
+      <td><input class="editable-cell" value="${escHtml(r.name)}" onchange="updateAuditRow(${i},'name',this.value)"></td>
+      <td><input class="editable-cell" value="${escHtml(r.cat)}" onchange="updateAuditRow(${i},'cat',this.value)"></td>
+      <td><input class="editable-cell" type="number" value="${r.amt}" onchange="updateAuditRow(${i},'amt',this.value)"></td>
+      <td>
+        <select style="background:none;border:none;font-size:13px;color:${r.type==='revenu' ? 'var(--green)' : 'var(--red)'};font-weight:600;cursor:pointer;font-family:inherit;" onchange="updateAuditRow(${i},'type',this.value)">
+          <option value="revenu" ${r.type==='revenu' ? 'selected' : ''}>Revenu ✅</option>
+          <option value="depense" ${r.type==='depense' ? 'selected' : ''}>Dépense 💸</option>
+        </select>
+      </td>
+      <td><button class="btn btn-icon btn-sm" onclick="deleteAuditRow(${i})">×</button></td>
+    </tr>`
+  ).join('');
+  updateAuditTotal();
+}
+
+function updateAuditRow(i, field, val) {
+  const rows = S.get('auditRows', DEFAULT_AUDIT);
+  if (!rows[i]) return;
+  rows[i][field] = field === 'amt' ? (parseFloat(val) || 0) : val;
+  S.set('auditRows', rows);
+  renderAuditTable();
+}
+
+function addAuditRow(save) {
+  const rows = S.get('auditRows', DEFAULT_AUDIT);
+  rows.push({ name: 'Nouvelle ligne', cat: 'Catégorie', amt: 0, type: 'depense' });
+  S.set('auditRows', rows);
+  renderAuditTable();
+}
+
+function deleteAuditRow(i) {
+  const rows = S.get('auditRows', DEFAULT_AUDIT);
+  rows.splice(i, 1);
+  S.set('auditRows', rows);
+  renderAuditTable();
+}
+
+function updateAuditTotal() {
+  const rows = S.get('auditRows', DEFAULT_AUDIT);
+  let solde = 0;
+  rows.forEach(r => { solde += r.type === 'revenu' ? r.amt : -r.amt; });
+  const el = document.getElementById('auditSolde');
+  if (el) {
+    el.textContent = (solde >= 0 ? '+ ' : '- ') + Math.abs(solde).toLocaleString('fr-FR') + ' €';
+    el.style.color = solde >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+}
+
+// ============================================================
+// CHAPTER 2 — FUITES TABLE
+// ============================================================
+const DEFAULT_FUITES = [
+  { name: 'Netflix + Disney+', amt: 25, freq: 'Mensuel', action: 'reduire' },
+  { name: 'Abonnement gym inutilisé', amt: 40, freq: 'Mensuel', action: 'supprimer' },
+  { name: 'Café quotidien takeaway', amt: 60, freq: 'Mensuel', action: 'reduire' },
+  { name: 'Livraisons à domicile', amt: 80, freq: 'Mensuel', action: 'conserver' }
+];
+
+function renderFuites() {
+  const rows = S.get('fuiteRows', DEFAULT_FUITES);
+  const container = document.getElementById('fuitesTable');
+  if (!container) return;
+  const actionColors = { supprimer: 'var(--red)', reduire: 'var(--orange)', conserver: 'var(--green)' };
+  const actionLabels = { supprimer: 'Supprimer', reduire: 'Réduire', conserver: 'Conserver' };
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 1fr 32px;gap:8px;padding:8px 0;border-bottom:2px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)">
+      <div>Dépense</div><div>Montant</div><div>Fréquence</div><div>Action</div><div></div>
+    </div>
+    ${rows.map((r, i) => `
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 1fr 32px;gap:8px;padding:10px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13px">
+      <div><input class="editable-cell" value="${escHtml(r.name)}" onchange="updateFuite(${i},'name',this.value)"></div>
+      <div><input class="editable-cell" type="number" value="${r.amt}" onchange="updateFuite(${i},'amt',this.value)" style="width:70px">€</div>
+      <div style="color:var(--text2)">${r.freq}</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        ${['supprimer','reduire','conserver'].map(a =>
+          `<button style="padding:4px 9px;border-radius:10px;font-size:11px;cursor:pointer;border:1px solid ${actionColors[a]};background:${r.action===a ? actionColors[a] : 'transparent'};color:${r.action===a ? '#fff' : actionColors[a]};font-weight:600;font-family:inherit;transition:all .15s;" onclick="updateFuite(${i},'action','${a}')">${actionLabels[a]}</button>`
+        ).join('')}
+      </div>
+      <div><button class="btn btn-icon btn-sm" onclick="deleteFuite(${i})">×</button></div>
+    </div>`).join('')}
+    <div style="padding:10px 0;font-weight:700;font-size:13px;border-top:2px solid var(--border);margin-top:4px">
+      Total identifié : <span style="color:var(--red)">${rows.reduce((a,r)=>a+r.amt,0)} €/mois</span> — 
+      À éliminer : <span style="color:var(--green)">${rows.filter(r=>r.action==='supprimer').reduce((a,r)=>a+r.amt,0)} €/mois</span>
+    </div>`;
+}
+
+function updateFuite(i, field, val) {
+  const rows = S.get('fuiteRows', DEFAULT_FUITES);
+  if (!rows[i]) return;
+  rows[i][field] = field === 'amt' ? (parseFloat(val) || 0) : val;
+  S.set('fuiteRows', rows);
+  renderFuites();
+}
+
+function addFuiteRow() {
+  const rows = S.get('fuiteRows', DEFAULT_FUITES);
+  rows.push({ name: 'Nouvelle dépense', amt: 0, freq: 'Mensuel', action: 'reduire' });
+  S.set('fuiteRows', rows);
+  renderFuites();
+}
+
+function deleteFuite(i) {
+  const rows = S.get('fuiteRows', DEFAULT_FUITES);
+  rows.splice(i, 1);
+  S.set('fuiteRows', rows);
+  renderFuites();
+}
+
+// ============================================================
+// CHAPTER 2 — CALCULATEUR ÉCONOMIES
+// ============================================================
+function saveAndCalc2() {
+  ['sv2','rt2','yr2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) S.set(id, el.value);
+  });
+  renderCalc2();
+}
+
+function renderCalc2() {
+  const sv = parseFloat(document.getElementById('sv2')?.value) || 0;
+  const rt = parseFloat(document.getElementById('rt2')?.value) || 0;
+  const yr = parseInt(document.getElementById('yr2')?.value) || 1;
+  const svv = document.getElementById('sv2v'); if (svv) svv.textContent = sv + '€';
+  const rtv = document.getElementById('rt2v'); if (rtv) rtv.textContent = rt + '%';
+  const yrv = document.getElementById('yr2v'); if (yrv) yrv.textContent = yr + ' an' + (yr > 1 ? 's' : '');
+  const simple = sv * 12 * yr;
+  let fv = simple;
+  if (rt > 0) { const mr = rt / 1200; fv = sv * ((Math.pow(1 + mr, yr * 12) - 1) / mr); }
+  const rv = document.getElementById('calc2val'); if (rv) rv.textContent = Math.round(fv).toLocaleString('fr-FR') + ' €';
+  const rs = document.getElementById('calc2simple'); if (rs) rs.textContent = 'Sans intérêts : ' + simple.toLocaleString('fr-FR') + ' € | Gain : +' + Math.round(fv - simple).toLocaleString('fr-FR') + ' €';
+}
+
+// ============================================================
+// CHAPTER 3 — FONDS D'URGENCE
+// ============================================================
+function saveAndCalcFU() {
+  ['fu_dep','fu_mois','fu_actuel','fu_epargne'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) S.set(id, el.value);
+  });
+  renderFU();
+}
+
+function renderFU() {
+  const dep = parseFloat(document.getElementById('fu_dep')?.value) || 0;
+  const mois = parseInt(document.getElementById('fu_mois')?.value) || 6;
+  const actuel = parseFloat(document.getElementById('fu_actuel')?.value) || 0;
+  const epargne = parseFloat(document.getElementById('fu_epargne')?.value) || 0;
+  const container = document.getElementById('fu_results');
+  if (!container) return;
+  if (!dep) { container.innerHTML = '<div class="alert alert-blue">Saisissez vos dépenses mensuelles pour calculer votre objectif.</div>'; return; }
+  const objectif = dep * mois;
+  const restant = Math.max(0, objectif - actuel);
+  const pct = Math.min(100, Math.round((actuel / objectif) * 100));
+  const moisNecess = epargne > 0 ? Math.ceil(restant / epargne) : null;
+  const semaines = moisNecess ? Math.ceil(moisNecess * 4.33) : null;
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px">
+      <div class="result-box green" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Objectif total</div>
+        <div class="result-box-value" style="font-size:1.5rem">${objectif.toLocaleString('fr-FR')} €</div>
+      </div>
+      <div class="result-box" style="flex-direction:column;text-align:center;padding:16px;background:var(--orange)">
+        <div class="result-box-label">Il vous reste</div>
+        <div class="result-box-value" style="font-size:1.5rem">${restant.toLocaleString('fr-FR')} €</div>
+      </div>
+      ${moisNecess !== null ? `<div class="result-box purple" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Temps nécessaire</div>
+        <div class="result-box-value" style="font-size:1.5rem">${moisNecess} mois</div>
+      </div>` : ''}
+    </div>
+    <div class="progress-visual">
+      <div class="progress-visual-label"><span>Progression</span><span>${pct}%</span></div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12px;color:var(--text2);margin-top:6px">${actuel.toLocaleString('fr-FR')} € épargnés sur ${objectif.toLocaleString('fr-FR')} € (${mois} mois de couverture)</div>
+    </div>
+    ${semaines ? `<div class="alert alert-green" style="margin-top:12px">🎯 Avec ${epargne}€/mois, vous atteindrez votre objectif en <strong>${moisNecess} mois</strong> (environ ${semaines} semaines).</div>` : ''}`;
+}
+
+function saveAndUpdateFUProgress() {
+  ['fu_current','fu_target'].forEach(id => { const el = document.getElementById(id); if (el) S.set(id, el.value); });
+  renderFUProgress();
+}
+
+function renderFUProgress() {
+  const current = parseFloat(document.getElementById('fu_current')?.value) || 0;
+  const target = parseFloat(document.getElementById('fu_target')?.value) || 0;
+  const container = document.getElementById('fu_progress_display');
+  if (!container) return;
+  if (!target) { container.innerHTML = ''; return; }
+  const pct = Math.min(100, Math.round((current / target) * 100));
+  const milestones = [25, 50, 75, 100];
+  container.innerHTML = `
+    <div class="progress-visual">
+      <div class="progress-visual-label"><span>Mon avancement</span><span style="color:var(--green);font-weight:800">${pct}%</span></div>
+      <div class="progress-bar-track" style="height:20px">
+        <div class="progress-bar-fill" style="width:${pct}%;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;color:#fff;font-weight:700">${pct >= 10 ? pct + '%' : ''}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      ${milestones.map(m => `<div style="flex:1;min-width:80px;padding:10px;background:${pct >= m ? 'var(--green-s)' : 'var(--surface)'};border:1px solid ${pct >= m ? 'var(--green)' : 'var(--border)'};border-radius:var(--r);text-align:center">
+        <div style="font-size:1.1rem">${pct >= m ? '✅' : '⏳'}</div>
+        <div style="font-size:11px;font-weight:700;color:${pct >= m ? 'var(--green)' : 'var(--text2)'}">${m}%</div>
+        <div style="font-size:10px;color:var(--text2)">${Math.round(target * m / 100).toLocaleString('fr-FR')}€</div>
+      </div>`).join('')}
+    </div>`;
+}
+
+// ============================================================
+// CHAPTER 4 — DETTES
+// ============================================================
+const DEFAULT_DEBTS = [
+  { name: 'Crédit conso', solde: 5000, taux: 12, min: 150 },
+  { name: 'Découvert bancaire', solde: 800, taux: 18, min: 80 }
+];
+
+function getPriority(taux) {
+  if (taux >= 15) return { label: 'Critique', cls: 'debt-priority-high' };
+  if (taux >= 8) return { label: 'Moyenne', cls: 'debt-priority-med' };
+  return { label: 'Faible', cls: 'debt-priority-low' };
+}
+
+function renderDebtTable() {
+  const rows = S.get('debtRows', DEFAULT_DEBTS);
+  const body = document.getElementById('debtBody');
+  if (!body) return;
+  body.innerHTML = rows.map((r, i) => {
+    const p = getPriority(r.taux);
+    return `<tr>
+      <td><input class="editable-cell" value="${escHtml(r.name)}" onchange="updateDebt(${i},'name',this.value)"></td>
+      <td><input class="editable-cell" type="number" value="${r.solde}" onchange="updateDebt(${i},'solde',this.value)" style="width:80px"></td>
+      <td><input class="editable-cell" type="number" value="${r.taux}" onchange="updateDebt(${i},'taux',this.value)" style="width:60px"></td>
+      <td><input class="editable-cell" type="number" value="${r.min}" onchange="updateDebt(${i},'min',this.value)" style="width:80px"></td>
+      <td><span class="debt-priority-tag ${p.cls}">${p.label}</span></td>
+      <td><button class="btn btn-icon btn-sm" onclick="deleteDebt(${i})">×</button></td>
+    </tr>`;
+  }).join('');
+  // Totals
+  const tsolde = rows.reduce((a, r) => a + r.solde, 0);
+  const tmin = rows.reduce((a, r) => a + r.min, 0);
+  const dt = document.getElementById('debtTotal'); if (dt) dt.textContent = tsolde.toLocaleString('fr-FR') + ' €';
+  const dm = document.getElementById('debtMinTotal'); if (dm) dm.textContent = tmin.toLocaleString('fr-FR') + ' €';
+  renderDebtSim();
+}
+
+function updateDebt(i, field, val) {
+  const rows = S.get('debtRows', DEFAULT_DEBTS);
+  rows[i][field] = ['solde','taux','min'].includes(field) ? (parseFloat(val) || 0) : val;
+  S.set('debtRows', rows);
+  renderDebtTable();
+}
+
+function addDebtRow() {
+  const rows = S.get('debtRows', DEFAULT_DEBTS);
+  rows.push({ name: 'Nouvelle dette', solde: 1000, taux: 10, min: 50 });
+  S.set('debtRows', rows);
+  renderDebtTable();
+}
+
+function deleteDebt(i) {
+  const rows = S.get('debtRows', DEFAULT_DEBTS);
+  rows.splice(i, 1);
+  S.set('debtRows', rows);
+  renderDebtTable();
+}
+
+function saveAndSimulateDebt() {
+  ['debt_budget','debt_method'].forEach(id => { const el = document.getElementById(id); if (el) S.set(id, el.value); });
+  renderDebtSim();
+}
+
+function renderDebtSim() {
+  const budget = parseFloat(document.getElementById('debt_budget')?.value) || 0;
+  const method = document.getElementById('debt_method')?.value || 'avalanche';
+  const container = document.getElementById('debtSimResult');
+  if (!container) return;
+  const rows = S.get('debtRows', DEFAULT_DEBTS);
+  if (!budget || !rows.length) { container.innerHTML = ''; return; }
+  // Deep copy debts
+  let debts = rows.map(r => ({ ...r, remaining: r.solde }));
+  // Sort by method
+  if (method === 'avalanche') debts.sort((a, b) => b.taux - a.taux);
+  else debts.sort((a, b) => a.solde - b.solde);
+  let totalMin = debts.reduce((a, d) => a + d.min, 0);
+  if (budget < totalMin) {
+    container.innerHTML = `<div class="alert alert-orange">⚠️ Budget insuffisant. Minimum requis : ${totalMin}€/mois. Augmentez votre budget pour accélérer le remboursement.</div>`;
+    return;
+  }
+  // Simulate
+  let month = 0;
+  let totalInterests = 0;
+  const maxMonths = 600;
+  while (debts.some(d => d.remaining > 0.01) && month < maxMonths) {
+    month++;
+    let extra = budget - totalMin;
+    for (const d of debts) {
+      if (d.remaining <= 0) continue;
+      const interest = d.remaining * (d.taux / 1200);
+      totalInterests += interest;
+      d.remaining += interest;
+      d.remaining -= d.min;
+      if (d.remaining < 0) { extra += Math.abs(d.remaining); d.remaining = 0; }
+    }
+    // Apply extra to priority debt
+    for (const d of debts) {
+      if (d.remaining <= 0 || extra <= 0) continue;
+      const apply = Math.min(extra, d.remaining);
+      d.remaining -= apply;
+      extra -= apply;
+      break;
+    }
+    totalMin = debts.filter(d => d.remaining > 0).reduce((a, d) => a + d.min, 0);
+  }
+  const years = Math.floor(month / 12);
+  const months = month % 12;
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px">
+      <div class="result-box green" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Durée totale</div>
+        <div class="result-box-value" style="font-size:1.4rem">${years > 0 ? years + 'a ' : ''}${months}m</div>
+      </div>
+      <div class="result-box orange" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Intérêts payés</div>
+        <div class="result-box-value" style="font-size:1.4rem">${Math.round(totalInterests).toLocaleString('fr-FR')}€</div>
+      </div>
+    </div>
+    <div class="alert alert-green">🏆 Avec la méthode <strong>${method === 'avalanche' ? 'Avalanche' : 'Boule de neige'}</strong> et ${budget}€/mois, vous serez libre de dettes en <strong>${years > 0 ? years + ' an(s) et ' : ''}${months} mois</strong>.</div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px">ORDRE DE REMBOURSEMENT</div>
+      ${(method === 'avalanche' ? [...rows].sort((a,b)=>b.taux-a.taux) : [...rows].sort((a,b)=>a.solde-b.solde))
+        .map((d, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px">${i+1}</div>
+          <div style="flex:1">${d.name}</div>
+          <div style="color:var(--red);font-weight:700">${d.taux}%</div>
+          <div style="color:var(--text2)">${d.solde.toLocaleString('fr-FR')}€</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+// ============================================================
+// CHAPTER 5 — RÈGLE DES 72 & CAPITALISATION
+// ============================================================
+function saveAndCalcR72() {
+  const el = document.getElementById('r72'); if (el) S.set('r72', el.value);
+  renderR72();
+}
+
+function renderR72() {
+  const r = parseFloat(document.getElementById('r72')?.value) || 0;
+  const container = document.getElementById('r72result');
+  if (!container) return;
+  if (!r) { container.innerHTML = ''; return; }
+  const years = (72 / r).toFixed(1);
+  container.innerHTML = `
+    <div class="result-box" style="margin:0">
+      <div><div class="result-box-label">Temps pour doubler votre capital à ${r}%/an</div></div>
+      <div class="result-box-value">${years} ans</div>
+    </div>
+    <div class="alert alert-blue" style="margin-top:12px">💡 À ${r}%/an, votre capital double en <strong>${years} ans</strong>. Augmenter le rendement de 1% raccourcit significativement ce délai.</div>`;
+}
+
+function saveAndCalcCap() {
+  ['cap_init','cap_monthly','cap_rate','cap_years'].forEach(id => { const el = document.getElementById(id); if (el) S.set(id, el.value); });
+  renderCap();
+}
+
+function renderCap() {
+  const init = parseFloat(document.getElementById('cap_init')?.value) || 0;
+  const monthly = parseFloat(document.getElementById('cap_monthly')?.value) || 0;
+  const rate = parseFloat(document.getElementById('cap_rate')?.value) || 0;
+  const years = parseInt(document.getElementById('cap_years')?.value) || 1;
+  const mv = document.getElementById('cap_monthly_v'); if (mv) mv.textContent = monthly + '€';
+  const rv = document.getElementById('cap_rate_v'); if (rv) rv.textContent = rate + '%';
+  const yv = document.getElementById('cap_years_v'); if (yv) yv.textContent = years + ' ans';
+  const mr = rate / 1200;
+  let capital = init;
+  let totalVerse = init;
+  const tableBody = document.getElementById('cap_table_body');
+  let rows = '';
+  for (let y = 1; y <= years; y++) {
+    for (let m = 0; m < 12; m++) { capital += capital * mr + monthly; totalVerse += monthly; }
+    const gains = capital - totalVerse;
+    rows += `<tr><td>${y}</td><td>${Math.round(totalVerse).toLocaleString('fr-FR')}€</td><td style="color:var(--green);font-weight:600">+${Math.round(gains).toLocaleString('fr-FR')}€</td><td style="font-weight:700">${Math.round(capital).toLocaleString('fr-FR')}€</td></tr>`;
+  }
+  if (tableBody) tableBody.innerHTML = rows;
+  const container = document.getElementById('cap_results');
+  if (container) {
+    const gains = capital - totalVerse;
+    container.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+      <div class="result-box" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Capital final</div><div class="result-box-value" style="font-size:1.5rem">${Math.round(capital).toLocaleString('fr-FR')}€</div>
+      </div>
+      <div class="result-box green" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Gains d’intérêts</div><div class="result-box-value" style="font-size:1.5rem">+${Math.round(gains).toLocaleString('fr-FR')}€</div>
+      </div>
+      <div class="result-box orange" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Total versé</div><div class="result-box-value" style="font-size:1.5rem">${Math.round(totalVerse).toLocaleString('fr-FR')}€</div>
+      </div>
+    </div>`;
+  }
+}
+
+// ============================================================
+// CHAPTER 6 — PROFIL INVESTISSEUR
+// ============================================================
+const INVESTOR_Q = [
+  { q: 'Si votre portefeuille perd 20% en 1 mois, vous :', opts: [
+    ['Vendez tout immédiatement', 0], ['Vous inquiétez mais attendez', 1], ['Restez calme', 2], ['Achetez davantage', 3]
+  ]},
+  { q: 'Votre horizon d’investissement est de :', opts: [
+    ['Moins de 2 ans', 0], ['2–5 ans', 1], ['5–10 ans', 2], ['Plus de 10 ans', 3]
+  ]},
+  { q: 'Quelle proportion de votre épargne pouvez-vous investir ?', opts: [
+    ['Moins de 10%', 0], ['10–30%', 1], ['30–50%', 2], ['Plus de 50%', 3]
+  ]},
+  { q: 'Votre expérience en investissement :', opts: [
+    ['Aucune', 0], ['Livrets bancaires uniquement', 1], ['Quelques actions/fonds', 2], ['Portefeuille diversifié', 3]
+  ]}
+];
+
+function renderInvestorQ() {
+  const saved = S.get('investorQ', {});
+  const container = document.getElementById('investorQuestions');
+  if (!container) return;
+  container.innerHTML = INVESTOR_Q.map((q, qi) =>
+    `<div class="profile-question">
+      <label>${qi+1}. ${q.q}</label>
+      <div class="profile-options">
+        ${q.opts.map(([label, val]) =>
+          `<div class="profile-opt ${saved[qi] == val ? 'selected' : ''}" onclick="selectInvestorQ(${qi},${val},this)">
+            <div class="profile-opt-dot"></div>${label}
+          </div>`).join('')}
+      </div>
+    </div>`
+  ).join('');
+  const savedResult = S.get('investorResult', null);
+  if (savedResult) { const ir = document.getElementById('investorResult'); if (ir) ir.innerHTML = savedResult; }
+}
+
+function selectInvestorQ(qi, val, el) {
+  const saved = S.get('investorQ', {});
+  saved[qi] = val;
+  S.set('investorQ', saved);
+  renderInvestorQ();
+}
+
+function calcInvestorProfile() {
+  const saved = S.get('investorQ', {});
+  let total = 0;
+  for (let i = 0; i < 4; i++) total += (saved[i] !== undefined ? saved[i] : 0);
+  const profiles = [
+    { min: 0, name: 'Prudent 🛡️', desc: 'Vous privilégiez la sécurité absolue. Allocation recommandée : 80% fonds euros, 20% ETF obligataires.', color: 'var(--blue)' },
+    { min: 4, name: 'Modéré ⚖️', desc: 'Bon équilibre entre sécurité et croissance. Allocation : 50% ETF World, 30% obligations, 20% fonds euros.', color: 'var(--green)' },
+    { min: 7, name: 'Dynamique 🚀', desc: 'Vous acceptez la volatilité pour une croissance forte. Allocation : 80% ETF actions, 20% obligations.', color: 'var(--orange)' },
+    { min: 10, name: 'Très Dynamique ⚡', desc: 'Investisseur expérimenté avec vision long terme. Allocation : 100% ETF actions, exposition internationale.', color: 'var(--purple)' }
+  ];
+  let profile = profiles[0];
+  for (const p of profiles) if (total >= p.min) profile = p;
+  const html = `<div style="padding:20px;border-radius:12px;background:var(--surface);border:2px solid ${profile.color}">
+    <div style="font-size:1.2rem;font-weight:800;color:${profile.color};margin-bottom:8px">${profile.name}</div>
+    <div style="font-size:14px;line-height:1.6">${profile.desc}</div>
+    <div style="margin-top:12px;font-size:13px;color:var(--text2)">Score : ${total}/12</div>
+  </div>`;
+  const ir = document.getElementById('investorResult'); if (ir) ir.innerHTML = html;
+  S.set('investorResult', html);
+}
+
+// ============================================================
+// CHAPTER 6 — ALLOCATION TABLE
+// ============================================================
+const DEFAULT_ALLOC = [
+  { name: 'ETF MSCI World', pct: 60, color: '#2783DE' },
+  { name: 'Obligations', pct: 20, color: '#46A171' },
+  { name: 'Immobilier (SCPI)', pct: 15, color: '#D5803B' },
+  { name: 'Crypto / Alt', pct: 5, color: '#7C5CBF' }
+];
+
+const ALLOC_COLORS = ['#2783DE','#46A171','#D5803B','#7C5CBF','#E56458','#2BA8A0','#EAC26B','#DF84A8'];
+
+function renderAllocTable() {
+  const rows = S.get('allocRows', DEFAULT_ALLOC);
+  const container = document.getElementById('allocTable');
+  if (!container) return;
+  const total = rows.reduce((a, r) => a + (parseFloat(r.pct) || 0), 0);
+  container.innerHTML = `
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th>Classe d’actif</th><th>Allocation (%)</th><th>Statut</th><th></th></tr></thead>
+      <tbody>${rows.map((r, i) =>
+        `<tr>
+          <td style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:${r.color || ALLOC_COLORS[i % ALLOC_COLORS.length]};flex-shrink:0"></div><input class="editable-cell" value="${escHtml(r.name)}" onchange="updateAlloc(${i},'name',this.value)"></td>
+          <td><input class="editable-cell" type="number" value="${r.pct}" min="0" max="100" onchange="updateAlloc(${i},'pct',this.value)" style="width:60px">%</td>
+          <td style="color:var(--text2);font-size:12px">${(r.solde || 0).toLocaleString('fr-FR')}€</td>
+          <td><button class="btn btn-icon btn-sm" onclick="deleteAlloc(${i})">×</button></td>
+        </tr>`).join('')}
+      </tbody>
+      <tfoot><tr class="total-row"><td>TOTAL</td><td style="color:${Math.abs(total - 100) < 0.1 ? 'var(--green)' : 'var(--red)'};font-weight:900">${total}%</td><td colspan="2" style="color:var(--text2);font-size:12px">${Math.abs(total - 100) < 0.1 ? '✅ Équilibré' : '⚠️ Total doit être 100%'}</td></tr></tfoot>
+    </table></div>`;
+  renderAllocChart();
+}
+
+function updateAlloc(i, field, val) {
+  const rows = S.get('allocRows', DEFAULT_ALLOC);
+  rows[i][field] = field === 'pct' ? (parseFloat(val) || 0) : val;
+  S.set('allocRows', rows);
+  renderAllocTable();
+}
+
+function addAllocRow() {
+  const rows = S.get('allocRows', DEFAULT_ALLOC);
+  rows.push({ name: 'Nouvelle classe', pct: 0, color: ALLOC_COLORS[rows.length % ALLOC_COLORS.length] });
+  S.set('allocRows', rows);
+  renderAllocTable();
+}
+
+function deleteAlloc(i) {
+  const rows = S.get('allocRows', DEFAULT_ALLOC);
+  rows.splice(i, 1);
+  S.set('allocRows', rows);
+  renderAllocTable();
+}
+
+function renderAllocChart() {
+  const rows = S.get('allocRows', DEFAULT_ALLOC);
+  const chart = document.getElementById('allocChart');
+  const legend = document.getElementById('allocLegend');
+  if (!chart || !legend) return;
+  const total = rows.reduce((a, r) => a + r.pct, 0) || 100;
+  chart.innerHTML = rows.map((r, i) =>
+    `<div style="flex:${r.pct / total};background:${r.color || ALLOC_COLORS[i % ALLOC_COLORS.length]};" title="${r.name}: ${r.pct}%"></div>`
+  ).join('');
+  legend.innerHTML = rows.map((r, i) =>
+    `<div class="alloc-legend-item"><div class="alloc-dot" style="background:${r.color || ALLOC_COLORS[i % ALLOC_COLORS.length]}"></div>${r.name} (${r.pct}%)</div>`
+  ).join('');
+}
+
+// ============================================================
+// CHAPTER 6 — SIMULATEUR PORTEFEUILLE
+// ============================================================
+function saveAndCalcPortfolio() {
+  ['pf_capital','pf_apport','pf_scenario','pf_horizon'].forEach(id => { const el = document.getElementById(id); if (el) S.set(id, el.value); });
+  renderPortfolio();
+}
+
+function renderPortfolio() {
+  const capital = parseFloat(document.getElementById('pf_capital')?.value) || 0;
+  const apport = parseFloat(document.getElementById('pf_apport')?.value) || 0;
+  const rate = parseFloat(document.getElementById('pf_scenario')?.value) || 7;
+  const horizon = parseInt(document.getElementById('pf_horizon')?.value) || 10;
+  const av = document.getElementById('pf_apport_v'); if (av) av.textContent = apport + '€';
+  const hv = document.getElementById('pf_horizon_v'); if (hv) hv.textContent = horizon + ' ans';
+  const container = document.getElementById('pf_results');
+  if (!container) return;
+  const mr = rate / 1200;
+  let cap = capital;
+  let vers = capital;
+  for (let m = 0; m < horizon * 12; m++) { cap = cap * (1 + mr) + apport; vers += apport; }
+  const gains = cap - vers;
+  const multiplic = cap / (vers || 1);
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+      <div class="result-box" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Valeur du portefeuille</div><div class="result-box-value" style="font-size:1.4rem">${Math.round(cap).toLocaleString('fr-FR')}€</div>
+      </div>
+      <div class="result-box green" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Gains totaux</div><div class="result-box-value" style="font-size:1.4rem">+${Math.round(gains).toLocaleString('fr-FR')}€</div>
+      </div>
+      <div class="result-box orange" style="flex-direction:column;text-align:center;padding:16px">
+        <div class="result-box-label">Multiplicateur</div><div class="result-box-value" style="font-size:1.4rem">x${multiplic.toFixed(1)}</div>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// CHECKLISTS
+// ============================================================
+const CHECKLISTS = {
+  'cl-ch1': [
+    'J’ai ouvert 4 comptes bancaires distincts',
+    'J’ai configuré les virements automatiques',
+    'J’ai défini mes pourcentages de répartition',
+    'J’ai mis en place la date de virement (jour de salaire)',
+    'J’ai informé ma banque du système mis en place'
+  ],
+  'cl-ch2': [
+    'J’ai listé toutes mes sources de revenus',
+    'J’ai classé toutes mes dépenses par catégorie',
+    'J’ai identifié mes fuites financières principales',
+    'J’ai priorisé mes dépenses en 3 niveaux',
+    'J’ai supprimé ou réduit les dépenses superflues'
+  ],
+  'cl-ch3': [
+    'J’ai calculé mon objectif de fonds d’urgence',
+    'J’ai ouvert un livret dédié (Livret A ou LDDS)',
+    'J’ai programmé un virement automatique mensuel',
+    'Je n’utilise ce fonds QUE pour les vraies urgences',
+    'J’ai suivi ma progression ce mois-ci'
+  ],
+  'cl-ch4': [
+    'J’ai listé toutes mes dettes avec taux et soldes',
+    'J’ai choisi ma méthode (Avalanche ou Boule de neige)',
+    'J’ai défini mon budget mensuel de remboursement',
+    'J’ai contacté ma banque pour renforcer les mensualités',
+    'Je ne contracte aucune nouvelle mauvaise dette'
+  ],
+  'cl-ch5': [
+    'Je comprends le principe des intérêts composés',
+    'J’ai calculé combien mon argent doublerait avec la règle de 72',
+    'J’ai simulé ma capitalisation sur 20 ans',
+    'J’ai compris l’importance de commencer tôt',
+    'J’investis déjà ou je suis prêt à commencer'
+  ],
+  'cl-ch6': [
+    'J’ai déterminé mon profil d’investisseur',
+    'J’ai ouvert ou je vais ouvrir un PEA',
+    'J’ai sélectionné mes premiers ETF',
+    'J’ai défini mon allocation cible',
+    'Je programme un investissement mensuel automatique'
+  ]
+};
+
+const RULES_DATA = [
+  'Ne jamais mélanger les 4 comptes bancaires',
+  'Automatiser les virements dès réception du salaire',
+  'Réviser son système chaque trimestre',
+  'Utiliser le fonds d’urgence uniquement pour les vraies urgences',
+  'Investir régulièrement, quelle que soit la somme'
+];
+
+function renderChecklist(id) {
+  const container = document.getElementById(id);
+  if (!container) return;
+  const items = id === 'cl-ch1' ? RULES_DATA : (CHECKLISTS[id] || []);
+  const saved = S.get(id, {});
+  container.innerHTML = items.map((text, i) =>
+    `<div class="check-item ${saved[i] ? 'done' : ''}" onclick="toggleCheck('${id}',${i})">
+      <div class="check-box">${saved[i] ? '✓' : ''}</div>
+      <div class="check-text">${text}</div>
+    </div>`
+  ).join('');
+}
+
+function toggleCheck(id, i) {
+  const saved = S.get(id, {});
+  saved[i] = !saved[i];
+  S.set(id, saved);
+  renderChecklist(id);
+  updateChapterProgress();
+  updateMilestones();
+}
+
+function getChecklistProgress(id) {
+  const items = id === 'cl-ch1' ? RULES_DATA : (CHECKLISTS[id] || []);
+  const saved = S.get(id, {});
+  const done = items.filter((_, i) => saved[i]).length;
+  return items.length ? done / items.length : 0;
+}
+
+// ============================================================
+// DEFI
+// ============================================================
+function renderDefi(containerId, key, days, label) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const saved = S.get('defi_' + key, {});
+  container.innerHTML = Array.from({length: days}, (_, i) =>
+    `<div class="defi-day ${saved[i] ? 'done' : ''}" onclick="toggleDefi('${key}',${i})">J${i+1}</div>`
+  ).join('');
+}
+
+function toggleDefi(key, i) {
+  const saved = S.get('defi_' + key, {});
+  saved[i] = !saved[i];
+  S.set('defi_' + key, saved);
+  if (key === 'impulse') renderDefi('defiImpulse', 'impulse', 7);
+  if (key === 'nodept') renderDefi('defiDebt', 'nodept', 4);
+}
+
+// ============================================================
+// QUIZ ENGINE
+// ============================================================
+const QUIZZES = {
+  1: [
+    { q: 'Quel est l’objectif du Compte Fonds de Sécurité ?', opts: ['Payer les loisirs','Couvrir les imprévus et urgences','Financer les investissements','Régler les factures'], c: 1, exp: 'Le Compte Fonds de Sécurité est réservé aux urgences : médicales, perte de revenu, réparations importantes.' },
+    { q: 'Pourquoi automatiser les virements ?', opts: ['Pour impressionner la banque','Pour éviter les frais','Pour éliminer les oublis et impulsions','Pour gagner des intérêts'], c: 2, exp: 'L’automatisation élimine les oublis, réduit les achats impulsifs et priorise l’épargne automatiquement.' },
+    { q: 'Quelle proportion pour les Dépenses Essentielles ?', opts: ['30%','40%','50%','70%'], c: 2, exp: 'La règle recommande 50% pour les dépenses essentielles (logement, nourriture, transport...).' },
+    { q: 'Quelle règle d’or est FAUSSE ?', opts: ['Ne jamais mélanger les comptes','Utiliser le fonds d’urgence pour les vacances','Automatiser les virements','Réviser son système régulièrement'], c: 1, exp: 'Le fonds d’urgence ne doit JAMAIS servir aux vacances — uniquement aux vraies urgences.' }
+  ],
+  2: [
+    { q: 'Quelle est la 1ère étape de l’audit financier ?', opts: ['Identifier les fuites','Analyser les dépenses','Analyser les revenus','Optimiser les contrats'], c: 2, exp: 'On commence toujours par mesurer ses revenus avant d’analyser les dépenses.' },
+    { q: 'Un abonnement oublié est un exemple de :', opts: ['Dépense indispensable','Investissement','Fuite financière','Revenu passif'], c: 2, exp: 'Les abonnements oubliés sont des fuites financières classiques qui vident votre budget sans valeur.' },
+    { q: 'Comment classer les dépenses dans la priorisation ?', opts: ['Petit / Moyen / Grand','Fixe / Variable / Irrégulière','Indispensable / Utile / Superflue','Mensuel / Annuel / Hebdo'], c: 2, exp: '3 niveaux : Indispensable, Utile, Superflue — ce classement guide vos décisions d’optimisation.' },
+    { q: 'Où orienter les économies dégagées ?', opts: ['En loisirs supplémentaires','Sur le compte courant','Vers l’épargne et l’investissement','Les donner à sa banque'], c: 2, exp: 'Les économies dégagées doivent être réorientées vers vos objectifs : épargne et investissement.' }
+  ],
+  3: [
+    { q: 'Quelle est la taille minimale recommandée du fonds d’urgence ?', opts: ['1 mois de dépenses','2 mois','3 mois','6 mois'], c: 2, exp: '3 mois est le minimum absolu pour un salarié stable. 6 mois est l’objectif idéal.' },
+    { q: 'Où placer son fonds d’urgence ?', opts: ['En bourse pour maximiser le rendement','Sur un compte courant ordinaire','Livret liquide et séparé (Livret A...)','En immobilier'], c: 2, exp: 'Le fonds d’urgence doit être LIQUIDE (accessible en 24h), sur un livret sécurisé et séparé.' },
+    { q: 'Quelle est l’étape 1 du Plan 90 Jours ?', opts: ['Investir immédiatement','Rembourser toutes les dettes','Ouvrir un livret dédié et programmer le 1er virement','Consulter un conseiller financier'], c: 2, exp: 'La 1ère étape est d’ouvrir un livret dédié et de programmer un virement automatique.' },
+    { q: 'Peut-on utiliser le fonds d’urgence pour des vacances ?', opts: ['Oui, si c’est planifié','Oui, on le remboursera','Non, jamais','Oui, si le montant est faible'], c: 2, exp: 'Non, jamais ! Les vacances ne sont pas une urgence. C’est le Compte Liberté & Plaisir qui sert à ça.' }
+  ],
+  4: [
+    { q: 'Qu’est-ce que la méthode Avalanche ?', opts: ['Rembourser la plus petite dette d’abord','Rembourser la dette au taux le plus élevé d’abord','Payer uniquement les minimums','Consolider toutes les dettes'], c: 1, exp: 'La méthode Avalanche attaque d’abord la dette au taux le plus élevé — optimal mathématiquement.' },
+    { q: 'La méthode Boule de Neige, c’est :', opts: ['Rembourser le taux le plus élevé en premier','Accumuler de nouvelles dettes','Rembourser la plus petite dette d’abord','Ignorer les découverts'], c: 2, exp: 'La Boule de Neige commence par la plus petite dette pour créer de l’élan psychologique.' },
+    { q: 'Un crédit pour financer un logement locatif est :', opts: ['Une mauvaise dette','Une bonne dette','Une dette neutre','Un investissement à éviter'], c: 1, exp: 'Un crédit immobilier locatif est une bonne dette : il génère un actif qui produit des revenus.' },
+    { q: 'Quelle dette rembourser EN PRIORITÉ ?', opts: ['Crédit immobilier (3%)','Crédit auto (6%)','Crédit renouvelable (20%)','Prêt étudiant (1%)'], c: 2, exp: 'Le crédit renouvelable à 20% est toujours la priorité absolue : c’est le taux le plus destructeur.' }
+  ],
+  5: [
+    { q: 'Les intérêts composés signifient que :', opts: ['Vous payez des intérêts sur vos intérêts','Vous recevez des intérêts fixes','Vos intérêts sont imposés 2 fois','Votre banque décide du taux'], c: 0, exp: 'Les intérêts composés = vos intérêts génèrent eux-mêmes des intérêts. L’effet boule de neige.' },
+    { q: 'La Règle des 72 sert à :', opts: ['Calculer ses impôts','Estimer le temps pour doubler son capital','Déterminer son budget loisirs','Calculer ses remboursements'], c: 1, exp: '72 ÷ taux de rendement = nombre d’années pour doubler votre capital. Simple et puissant.' },
+    { q: 'Pour maximiser les intérêts composés, le plus important est :', opts: ['Investir une grande somme d’un coup','Commencer le plus tôt possible','Choisir le bon fonds','Surveiller la bourse quotidiennement'], c: 1, exp: 'Le temps est le facteur le plus puissant. 1€ investi à 20 ans vaut bien plus que le même à 40 ans.' },
+    { q: 'Quels est l’impact d’un rendement de 7%/an sur 10 ans ?', opts: ['Capital doublé','Capital multiplié par ~2','Capital multiplié par ~3','Capital identique'], c: 1, exp: 'À 7%/an, la règle des 72 indique un doublement en ~10 ans : votre capital est multiplié par ~2.' }
+  ],
+  6: [
+    { q: 'Qu’est-ce qu’un ETF ?', opts: ['Un compte bancaire spécial','Un fonds qui réplique un indice, coté en bourse','Une assurance-vie','Un placement immobilier'], c: 1, exp: 'Un ETF (tracker) réplique la performance d’un indice (CAC40, MSCI World...) avec des frais très faibles.' },
+    { q: 'Le PEA est avantageux car :', opts: ['Il garantit le capital','Il permet d’investir sans imperfections','Il offre une fiscalité avantageuse après 5 ans','Il remplace l’assurance-vie'], c: 2, exp: 'Après 5 ans, le PEA offre une exonération d’impôt sur les plus-values (hors prélèvements sociaux).' },
+    { q: 'Quelle est la meilleure stratégie d’investissement pour un débutant ?', opts: ['Day trading','Achat d’actions individuelles','DCA (investissement régulier) dans des ETF diversifiés','Spéculation sur crypto'], c: 2, exp: 'Le DCA (Dollar Cost Averaging) dans des ETF world est la stratégie optimale : diversifiée, simple, régulière.' },
+    { q: 'Avant d’investir, il faut absolument avoir :', opts: ['Un salaire élevé','Un conseiller financier privé','Un fonds d’urgence constitué','Une connaissance approfondie des marchés'], c: 2, exp: 'Sans fonds d’urgence, vous risquez de vendre vos investissements au pire moment (en cas d’urgence).' }
+  ]
+};
+
+const quizState = {};
+
+function initQuiz(num) {
+  const saved = S.get('quiz_' + num, null);
+  if (saved && saved.done) {
+    quizState[num] = saved;
+    showQuizScore(num);
+  } else {
+    quizState[num] = { current: 0, score: 0, answered: false, done: false, answers: {} };
+    if (saved && saved.current !== undefined) quizState[num] = { ...quizState[num], ...saved };
+    renderQuizQ(num);
+  }
+}
+
+function renderQuizQ(num) {
+  const state = quizState[num];
+  const data = QUIZZES[num];
+  const q = data[state.current];
+  const total = data.length;
+  const meta = document.getElementById('qmeta' + num);
+  if (meta) meta.textContent = `Question ${state.current + 1} sur ${total}`;
+  const scoreEl = document.getElementById('qscore' + num);
+  if (scoreEl) scoreEl.classList.remove('show');
+  const body = document.getElementById('qbody' + num);
+  if (!body) return;
+  // Progress dots
+  const dots = data.map((_, i) => {
+    let cls = 'q-prog-dot';
+    if (i < state.current || state.answers[i] !== undefined) cls += ' done';
+    if (i === state.current) cls += ' active';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  body.innerHTML = `
+    <div class="quiz-progress-dots" style="margin-bottom:16px">${dots}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o, i) => `<div class="quiz-opt ${state.answers[state.current] !== undefined ? 'disabled' : ''}" 
+        id="qo_${num}_${i}" onclick="answerQ(${num},${i})">
+        <div class="q-dot" id="qd_${num}_${i}"></div>${o}
+      </div>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb_${num}"></div>
+    <div class="quiz-nav">
+      <span style="font-size:13px;color:var(--text2)">Score : ${state.score}/${state.current}</span>
+      <button class="btn btn-primary" id="qnext_${num}" onclick="nextQ(${num})" ${state.answers[state.current] !== undefined ? '' : 'disabled'}>
+        ${state.current === total - 1 ? 'Voir mon score 🎯' : 'Suivant →'}
+      </button>
+    </div>`;
+  // Restore answered state
+  if (state.answers[state.current] !== undefined) restoreAnswer(num, state.answers[state.current]);
+}
+
+function restoreAnswer(num, answered) {
+  const state = quizState[num];
+  const data = QUIZZES[num];
+  const q = data[state.current];
+  for (let i = 0; i < q.opts.length; i++) {
+    const opt = document.getElementById(`qo_${num}_${i}`);
+    const dot = document.getElementById(`qd_${num}_${i}`);
+    if (!opt || !dot) continue;
+    if (i === q.c) { opt.classList.add('correct'); dot.textContent = '✓'; }
+    else if (i === answered && answered !== q.c) { opt.classList.add('wrong'); dot.textContent = '✗'; }
+  }
+  const fb = document.getElementById(`qfb_${num}`);
+  if (fb) {
+    fb.textContent = (answered === q.c ? '✅ ' : '❌ ') + q.exp;
+    fb.className = 'quiz-feedback show ' + (answered === q.c ? 'good' : 'bad');
+  }
+}
+
+function answerQ(num, idx) {
+  const state = quizState[num];
+  if (state.answered || state.answers[state.current] !== undefined) return;
+  const data = QUIZZES[num];
+  const q = data[state.current];
+  state.answers[state.current] = idx;
+  state.answered = true;
+  if (idx === q.c) state.score++;
+  // Update UI
+  for (let i = 0; i < q.opts.length; i++) {
+    const opt = document.getElementById(`qo_${num}_${i}`);
+    const dot = document.getElementById(`qd_${num}_${i}`);
+    if (opt) opt.classList.add('disabled');
+    if (i === q.c && opt) { opt.classList.add('correct'); if (dot) dot.textContent = '✓'; }
+    else if (i === idx && idx !== q.c && opt) { opt.classList.add('wrong'); if (dot) dot.textContent = '✗'; }
+  }
+  const fb = document.getElementById(`qfb_${num}`);
+  if (fb) {
+    fb.textContent = (idx === q.c ? '✅ ' : '❌ ') + q.exp;
+    fb.className = 'quiz-feedback show ' + (idx === q.c ? 'good' : 'bad');
+  }
+  const btn = document.getElementById(`qnext_${num}`);
+  if (btn) btn.disabled = false;
+  S.set('quiz_' + num, state);
+}
+
+function nextQ(num) {
+  const state = quizState[num];
+  const total = QUIZZES[num].length;
+  state.current++;
+  state.answered = false;
+  if (state.current >= total) {
+    state.done = true;
+    S.set('quiz_' + num, state);
+    showQuizScore(num);
+    updateChapterProgress();
+  } else {
+    S.set('quiz_' + num, state);
+    renderQuizQ(num);
+  }
+}
+
+function showQuizScore(num) {
+  const state = quizState[num];
+  const total = QUIZZES[num].length;
+  const body = document.getElementById('qbody' + num);
+  if (body) body.innerHTML = '';
+  const sv = document.getElementById('qscore' + num);
+  if (!sv) return;
+  sv.classList.add('show');
+  const pct = Math.round((state.score / total) * 100);
+  const colors = pct >= 80 ? '#46A171' : pct >= 60 ? '#D5803B' : '#E56458';
+  const msgs = [
+    [pct >= 75, '🏆 Excellent !', 'Maîtrise parfaite du chapitre !'],
+    [pct >= 50, '👍 Bien !', 'Bonne compréhension, quelques points à consolider.'],
+    [true, '📖 À revoir', 'Relisez le chapitre et recommencez — vous y arriverez !']
+  ];
+  const [, msg, sub] = msgs.find(([cond]) => cond);
+  sv.innerHTML = `
+    <div class="score-ring" style="background:${colors}"><span>${state.score}/${total}</span><span>score</span></div>
+    <div class="score-msg">${msg}</div>
+    <div class="score-sub">${sub}</div>
+    <div style="margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="resetQuiz(${num})">Recommencer</button>
+      <button class="btn btn-primary" onclick="reviewQuiz(${num})">Revoir les questions</button>
+    </div>`;
+}
+
+function resetQuiz(num) {
+  quizState[num] = { current: 0, score: 0, answered: false, done: false, answers: {} };
+  S.set('quiz_' + num, quizState[num]);
+  document.getElementById('qscore' + num).classList.remove('show');
+  renderQuizQ(num);
+}
+
+function reviewQuiz(num) {
+  const data = QUIZZES[num];
+  const state = quizState[num];
+  const body = document.getElementById('qbody' + num);
+  const sv = document.getElementById('qscore' + num);
+  if (sv) sv.classList.remove('show');
+  if (!body) return;
+  body.innerHTML = data.map((q, i) => {
+    const answered = state.answers[i];
+    const correct = answered === q.c;
+    return `<div style="margin-bottom:16px;padding:14px;background:${correct ? 'var(--green-s)' : 'var(--red-s)'};border:1px solid ${correct ? 'var(--green)' : 'var(--red)'};border-radius:var(--r)">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px">${i+1}. ${q.q}</div>
+      <div style="font-size:13px">${correct ? '✅' : '❌'} <strong>${q.opts[q.c]}</strong></div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">${q.exp}</div>
+    </div>`;
+  }).join('') + `<button class="btn btn-secondary" onclick="resetQuiz(${num})" style="margin-top:8px">Refaire le quiz</button>`;
+}
+
+// ============================================================
+// CHAPTER PROGRESS & MILESTONES
+// ============================================================
+const CHAPTER_CLS = ['cl-ch1','cl-ch2','cl-ch3','cl-ch4','cl-ch5','cl-ch6'];
+
+function updateChapterProgress() {
+  CHAPTER_CLS.forEach((id, i) => {
+    const pct = Math.round(getChecklistProgress(id) * 100);
+    const bar = document.getElementById(`sp-${id.replace('cl-','')}`); 
+    // Fix IDs: cl-ch1 -> sp-ch1
+    const barId = 'sp-' + id.split('-').slice(1).join('-');
+    const barEl = document.getElementById(barId);
+    if (barEl) barEl.style.width = pct + '%';
+  });
+}
+
+const MILESTONE_DEFS = [
+  { key: 'cl-ch1', label: 'Système automatisé', icon: '🏦', pct: 1.0 },
+  { key: 'cl-ch2', label: 'Audit réalisé', icon: '🔍', pct: 1.0 },
+  { key: 'cl-ch3', label: 'Forteresse bâtie', icon: '🛡️', pct: 1.0 },
+  { key: 'cl-ch4', label: 'Dettes éliminées', icon: '⚔️', pct: 1.0 },
+  { key: 'cl-ch5', label: 'Capitalisation maîtrisée', icon: '📈', pct: 1.0 },
+  { key: 'cl-ch6', label: 'Investisseur aguerri', icon: '🌍', pct: 1.0 }
+];
+
+function updateMilestones() {
+  const container = document.getElementById('milestonesBox');
+  if (!container) return;
+  container.innerHTML = MILESTONE_DEFS.map(m => {
+    const prog = getChecklistProgress(m.key);
+    const earned = prog >= m.pct;
+    return `<div class="milestone-badge ${earned ? 'earned' : ''}">
+      <span class="mb-icon">${earned ? m.icon : '🔒'}</span>
+      ${m.label}${earned ? ' ✓' : ''}
+    </div>`;
+  }).join('');
+  // Global bilan
+  renderGlobalBilan();
+}
+
+function renderGlobalBilan() {
+  const container = document.getElementById('globalBilan');
+  if (!container) return;
+  const rows = MILESTONE_DEFS.map(m => {
+    const p = Math.round(getChecklistProgress(m.key) * 100);
+    const qdone = S.get('quiz_' + (MILESTONE_DEFS.indexOf(m) + 1), {}).done || false;
+    return { label: m.label, icon: m.icon, p, qdone };
+  });
+  const avgP = Math.round(rows.reduce((a, r) => a + r.p, 0) / rows.length);
+  container.innerHTML = `
+    <div style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:700">Progression globale</span><span style="font-weight:800;color:var(--blue)">${avgP}%</span></div>
+      <div class="progress-bar-track" style="height:16px"><div class="progress-bar-fill" style="width:${avgP}%"></div></div>
+    </div>
+    ${rows.map((r, i) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:1.2rem;width:28px">${r.icon}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600">Chapitre ${i+1} — ${r.label}</div>
+        <div style="height:6px;background:var(--surface2);border-radius:3px;margin-top:4px;overflow:hidden">
+          <div style="width:${r.p}%;height:100%;background:${r.p >= 100 ? 'var(--green)' : 'var(--blue)'};border-radius:3px"></div>
+        </div>
+      </div>
+      <span style="font-size:12px;font-weight:700;color:${r.p >= 100 ? 'var(--green)' : 'var(--text2)'}">${r.p}%</span>
+      <span style="font-size:12px">${r.qdone ? '🧠✓' : '🧠'}</span>
+    </div>`).join('')}`;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function restoreInputs() {
+  const ids = ['income1','sv2','rt2','yr2','fu_dep','fu_mois','fu_actuel','fu_epargne',
+    'fu_current','fu_target','debt_budget','debt_method','r72','cap_init','cap_monthly',
+    'cap_rate','cap_years','pf_capital','pf_apport','pf_scenario','pf_horizon'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const saved = S.get(id, null);
+    if (saved !== null) el.value = saved;
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    restoreInputs();
+    renderRep();
+    renderDiag();
+    renderAuditTable();
+    renderFuites();
+    renderCalc2();
+    renderFU();
+    renderFUProgress();
+    renderDebtTable();
+    renderDebtSim();
+    renderR72();
+    renderCap();
+    renderInvestorQ();
+    renderAllocTable();
+    renderPortfolio();
+    // Checklists
+    Object.keys(CHECKLISTS).forEach(id => renderChecklist(id));
+    renderChecklist('cl-ch1');
+    // Quizzes
+    [1,2,3,4,5,6].forEach(n => initQuiz(n));
+    // Defi
+    renderDefi('defiImpulse', 'impulse', 7);
+    renderDefi('defiDebt', 'nodept', 4);
+    // Progress
+    updateChapterProgress();
+    updateMilestones();
+  } catch(e) {
+    console.error('Init error:', e);
+  }
+});
+</script>
+</body>
+</html>
